@@ -1,70 +1,71 @@
 import React, { useState } from 'react';
 
 export const DuoCats: React.FC = () => {
-  const [loafBubble, setLoafBubble] = useState<string>('loaf mode ♡');
-  const [siameseBubble, setSiameseBubble] = useState<string>('curious buddy ✨');
-  const [loafBouncing, setLoafBouncing] = useState(false);
-  const [siameseBouncing, setSiameseBouncing] = useState(false);
+  const [bubbleText, setBubbleText] = useState<string>('cuddling desk companions ♡');
+  const [isCuddling, setIsCuddling] = useState<boolean>(false);
+  const [hearts, setHearts] = useState<{ id: number; x: number; y: number }[]>([]);
 
-  const loafPhrases = [
-    'Loaf mode activated 🍞',
-    'Purrrrr... ♡',
-    'Cozy & focused ☕',
-    'Suraiya is coding! 🌸',
-    'Maximum comfort ♡'
+  const phrases = [
+    'cuddling desk companions ♡',
+    'Purrrrr... best friends cuddling ✨',
+    'Snuggled tight & cozy 🌸',
+    'Loaf + Kitten cuddle pile ♡',
+    'Suraiya is building magic 🚀',
+    'Double the cuddles & love 🐾',
+    'Purr-fection together ♡'
   ];
 
-  const siamesePhrases = [
-    'Meow! Looking up to you! ✨',
-    'Code looks beautiful! 💻',
-    'Always curious 🐾',
-    'Keep shining, Suraiya! 🌟',
-    'Purrfect work ♡'
-  ];
+  const handleCuddleClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    setIsCuddling(true);
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
 
-  const handleLoafClick = () => {
-    setLoafBouncing(true);
-    setLoafBubble(loafPhrases[Math.floor(Math.random() * loafPhrases.length)]);
-    setTimeout(() => setLoafBouncing(false), 800);
-  };
+    const newHeart = { id: Date.now() + Math.random(), x, y };
+    setHearts((prev) => [...prev.slice(-6), newHeart]);
 
-  const handleSiameseClick = () => {
-    setSiameseBouncing(true);
-    setSiameseBubble(siamesePhrases[Math.floor(Math.random() * siamesePhrases.length)]);
-    setTimeout(() => setSiameseBouncing(false), 800);
+    const nextPhrase = phrases[Math.floor(Math.random() * phrases.length)];
+    setBubbleText(nextPhrase);
+
+    setTimeout(() => setIsCuddling(false), 700);
   };
 
   return (
-    <div className="duo-cats-container" aria-label="Suraiya's two cute cat companions">
-      {/* Loafing Ginger Tabby Cat */}
+    <div className="cat-stage-duo" aria-label="Two cute cat companions cuddling in the desk position">
       <div
-        className={`duo-cat-card loaf-cat ${loafBouncing ? 'cat-bounce-active' : ''}`}
-        onClick={handleLoafClick}
-        title="Click to pet the ginger loaf cat!"
+        className={`cat-cuddle-container ${isCuddling ? 'cat-cuddling-active' : ''}`}
+        onClick={handleCuddleClick}
+        title="Click to give them cuddles!"
       >
-        <div className="duo-cat-shadow"></div>
         <img
-          src="/cat-loaf.svg"
-          alt="Cute loafing ginger tabby cat"
-          className="duo-cat-img"
+          src="/cuddling-cats.svg"
+          alt="Two cute cats cuddling and hugging together under Suraiya's profile"
+          className="cuddling-cats-img"
         />
-        <span className="duo-cat-tag">{loafBubble}</span>
+
+        {/* Floating Heart Bursts on Click */}
+        {hearts.map((heart) => (
+          <span
+            key={heart.id}
+            className="cuddle-floating-heart"
+            style={{ left: `${heart.x}px`, top: `${heart.y}px` }}
+          >
+            ♡
+          </span>
+        ))}
       </div>
 
-      {/* Curious Tilted-Head Siamese Kitten */}
-      <div
-        className={`duo-cat-card siamese-cat ${siameseBouncing ? 'cat-bounce-active' : ''}`}
-        onClick={handleSiameseClick}
-        title="Click to pet the Siamese kitten!"
+      {/* Shared soft ambient contact shadow */}
+      <div className="cat-stage-duo-shadow"></div>
+
+      {/* Centered pill badge in the exact original position */}
+      <span
+        className="cat-stage-duo-note"
+        onClick={handleCuddleClick}
+        title="Click to hear them purr together!"
       >
-        <div className="duo-cat-shadow"></div>
-        <img
-          src="/cat-siamese.svg"
-          alt="Cute Siamese kitten tilting head"
-          className="duo-cat-img"
-        />
-        <span className="duo-cat-tag">{siameseBubble}</span>
-      </div>
+        {bubbleText}
+      </span>
     </div>
   );
 };

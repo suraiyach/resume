@@ -11,12 +11,8 @@
   </head>
   <body>
     <div id="mouse-cat" aria-hidden="true">
-      <div class="banana-cat-body">
-        <svg viewBox="0 0 344 589" xmlns="http://www.w3.org/2000/svg" class="banana-cat-svg">
-          <image href="/banana-cat.png" width="344" height="589" />
-          <circle cx="132" cy="292" r="3.5" fill="#ffffff" opacity="0.9" class="tear-sparkle" />
-          <circle cx="218" cy="295" r="3.5" fill="#ffffff" opacity="0.9" class="tear-sparkle" />
-        </svg>
+      <div class="jumping-cat-body">
+        <img src="/jumping-cat.svg" alt="Animated playful kitten following mouse cursor" class="jumping-cat-img" />
       </div>
     </div>
     <div id="root"></div>
@@ -24,7 +20,7 @@
     <script>
       (function() {
         const mouseCat = document.getElementById("mouse-cat");
-        const catBody = mouseCat ? mouseCat.querySelector(".banana-cat-body") : null;
+        const catBody = mouseCat ? mouseCat.querySelector(".jumping-cat-body") : null;
 
         if (mouseCat && window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
             !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -48,15 +44,15 @@
 
           window.addEventListener("pointerdown", () => {
             if (catBody) {
-              catBody.classList.remove("banana-cat-hop");
+              catBody.classList.remove("cat-pounce");
               void catBody.offsetWidth; // force reflow
-              catBody.classList.add("banana-cat-hop");
+              catBody.classList.add("cat-pounce");
             }
           });
 
           function followMouse() {
-            currentX += (targetX - currentX) * 0.14;
-            currentY += (targetY - currentY) * 0.14;
+            currentX += (targetX - currentX) * 0.16;
+            currentY += (targetY - currentY) * 0.16;
 
             mouseCat.style.transform =
               `translate3d(${currentX}px, ${currentY}px, 0) scaleX(${facing})`;
