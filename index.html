@@ -10,7 +10,56 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Instrument+Serif:ital@0;1&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Sora:wght@400;500;600;700&family=Syne:wght@600;700;800&family=League+Spartan:wght@100..900&display=swap" rel="stylesheet">
   </head>
   <body>
+    <div id="mouse-cat" aria-hidden="true">
+      <svg viewBox="0 0 100 100">
+        <!-- ears -->
+        <path d="M20 39 17 10 42 27 58 27 83 10 80 42" fill="#f4a447"/>
+        <path d="m25 31-1-13 13 10m38 3 1-13-13 10" fill="#efa0a0"/>
+
+        <!-- fluffy head -->
+        <circle cx="50" cy="54" r="36" fill="#f4a447"/>
+        <circle cx="34" cy="57" r="4" fill="#49352e"/>
+        <circle cx="66" cy="57" r="4" fill="#49352e"/>
+
+        <!-- cheeks and nose -->
+        <ellipse cx="39" cy="67" rx="12" ry="8" fill="#ffe3c0"/>
+        <ellipse cx="61" cy="67" rx="12" ry="8" fill="#ffe3c0"/>
+        <path d="m47 66 3 3 3-3q-3-3-6 0" fill="#cf7770"/>
+        <path d="M50 69q0 6-5 7m5-7q0 6 5 7" fill="none"
+              stroke="#754d40" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      (function() {
+        const mouseCat = document.getElementById("mouse-cat");
+
+        if (mouseCat && window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+            !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          let targetX = -100;
+          let targetY = -100;
+          let currentX = targetX;
+          let currentY = targetY;
+
+          window.addEventListener("pointermove", (event) => {
+            targetX = event.clientX + 12;
+            targetY = event.clientY + 12;
+          });
+
+          function followMouse() {
+            currentX += (targetX - currentX) * 0.16;
+            currentY += (targetY - currentY) * 0.16;
+
+            mouseCat.style.transform =
+              `translate3d(${currentX}px, ${currentY}px, 0)`;
+
+            requestAnimationFrame(followMouse);
+          }
+
+          followMouse();
+        }
+      })();
+    </script>
   </body>
 </html>
