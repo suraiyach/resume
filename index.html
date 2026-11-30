@@ -11,29 +11,20 @@
   </head>
   <body>
     <div id="mouse-cat" aria-hidden="true">
-      <svg viewBox="0 0 100 100">
-        <!-- ears -->
-        <path d="M20 39 17 10 42 27 58 27 83 10 80 42" fill="#f4a447"/>
-        <path d="m25 31-1-13 13 10m38 3 1-13-13 10" fill="#efa0a0"/>
-
-        <!-- fluffy head -->
-        <circle cx="50" cy="54" r="36" fill="#f4a447"/>
-        <circle cx="34" cy="57" r="4" fill="#49352e"/>
-        <circle cx="66" cy="57" r="4" fill="#49352e"/>
-
-        <!-- cheeks and nose -->
-        <ellipse cx="39" cy="67" rx="12" ry="8" fill="#ffe3c0"/>
-        <ellipse cx="61" cy="67" rx="12" ry="8" fill="#ffe3c0"/>
-        <path d="m47 66 3 3 3-3q-3-3-6 0" fill="#cf7770"/>
-        <path d="M50 69q0 6-5 7m5-7q0 6 5 7" fill="none"
-              stroke="#754d40" stroke-width="1.5" stroke-linecap="round"/>
-      </svg>
+      <div class="banana-cat-body">
+        <svg viewBox="0 0 344 589" xmlns="http://www.w3.org/2000/svg" class="banana-cat-svg">
+          <image href="/banana-cat.png" width="344" height="589" />
+          <circle cx="132" cy="292" r="3.5" fill="#ffffff" opacity="0.9" class="tear-sparkle" />
+          <circle cx="218" cy="295" r="3.5" fill="#ffffff" opacity="0.9" class="tear-sparkle" />
+        </svg>
+      </div>
     </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
     <script>
       (function() {
         const mouseCat = document.getElementById("mouse-cat");
+        const catBody = mouseCat ? mouseCat.querySelector(".banana-cat-body") : null;
 
         if (mouseCat && window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
             !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -41,18 +32,34 @@
           let targetY = -100;
           let currentX = targetX;
           let currentY = targetY;
+          let prevX = 0;
+          let facing = 1;
 
           window.addEventListener("pointermove", (event) => {
-            targetX = event.clientX + 12;
+            targetX = event.clientX + 16;
             targetY = event.clientY + 12;
+
+            const deltaX = event.clientX - prevX;
+            if (Math.abs(deltaX) > 2) {
+              facing = deltaX >= 0 ? 1 : -1;
+            }
+            prevX = event.clientX;
+          });
+
+          window.addEventListener("pointerdown", () => {
+            if (catBody) {
+              catBody.classList.remove("banana-cat-hop");
+              void catBody.offsetWidth; // force reflow
+              catBody.classList.add("banana-cat-hop");
+            }
           });
 
           function followMouse() {
-            currentX += (targetX - currentX) * 0.16;
-            currentY += (targetY - currentY) * 0.16;
+            currentX += (targetX - currentX) * 0.14;
+            currentY += (targetY - currentY) * 0.14;
 
             mouseCat.style.transform =
-              `translate3d(${currentX}px, ${currentY}px, 0)`;
+              `translate3d(${currentX}px, ${currentY}px, 0) scaleX(${facing})`;
 
             requestAnimationFrame(followMouse);
           }
