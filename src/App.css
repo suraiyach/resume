@@ -984,6 +984,125 @@ footer p {
 }
 
 /* ===================================================================
+   DUO SVG CATS COMPANION (Loaf Ginger Cat & Curious Siamese Kitten)
+   =================================================================== */
+.duo-cats-container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 18px;
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.duo-cat-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.duo-cat-card:hover {
+  transform: translateY(-6px) scale(1.05);
+}
+
+.duo-cat-card.loaf-cat {
+  width: 120px;
+  animation: loafBreathe 3s ease-in-out infinite alternate;
+}
+
+.duo-cat-card.siamese-cat {
+  width: 125px;
+  animation: siameseTilt 3.4s ease-in-out infinite alternate;
+}
+
+@keyframes loafBreathe {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(-3px) scale(1.02, 0.98); }
+}
+
+@keyframes siameseTilt {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-3px) rotate(2deg); }
+  100% { transform: translateY(-1px) rotate(-2deg); }
+}
+
+.cat-bounce-active {
+  animation: duoCatBounce 0.5s ease-out !important;
+}
+
+@keyframes duoCatBounce {
+  0% { transform: scale(1) translateY(0); }
+  35% { transform: scale(1.15, 0.85) translateY(-12px); }
+  70% { transform: scale(0.95, 1.05) translateY(2px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+.duo-cat-img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(217, 140, 168, 0.28));
+  transition: filter 0.25s ease;
+}
+
+.duo-cat-shadow {
+  position: absolute;
+  bottom: 12px;
+  width: 75%;
+  height: 12px;
+  background: rgba(217, 140, 168, 0.22);
+  border-radius: 50%;
+  filter: blur(5px);
+  z-index: -1;
+}
+
+.duo-cat-tag {
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--pink-accent);
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  padding: 4px 10px;
+  border-radius: 99px;
+  box-shadow: 0 4px 12px var(--shadow-card);
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.duo-cat-card:hover .duo-cat-tag {
+  background: var(--pink-soft);
+  border-color: var(--pink);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .duo-cats-container {
+    gap: 10px;
+    max-width: 260px;
+  }
+  .duo-cat-card.loaf-cat {
+    width: 100px;
+  }
+  .duo-cat-card.siamese-cat {
+    width: 105px;
+  }
+  .duo-cat-tag {
+    font-size: 9px;
+    padding: 3px 8px;
+  }
+}
+
+/* ===================================================================
    INTERACTIVE 3D ORANGE CAT COMPANION (From ChatGPT Conversation)
    =================================================================== */
 .cat-stage {

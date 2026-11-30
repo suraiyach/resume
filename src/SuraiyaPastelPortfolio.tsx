@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { InteractiveCat } from "./components/InteractiveCat";
+import { DuoCats } from "./components/DuoCats";
 import { BlushBow } from "./components/BlushBow";
 import "./App.css";
 
@@ -313,8 +313,8 @@ export const SuraiyaPastelPortfolio: React.FC = () => {
               <strong>Ideas into impact ♡</strong>
             </div>
 
-            {/* Interactive 3D Fluffy Orange Cat Desk Companion */}
-            <InteractiveCat />
+            {/* Two Cute SVG Cat Companions: Ginger Loaf Cat & Curious Siamese Kitten */}
+            <DuoCats />
           </div>
         </section>
 
