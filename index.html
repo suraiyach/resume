@@ -24,22 +24,21 @@
 
         if (mouseCat && window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
             !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          let targetX = -100;
-          let targetY = -100;
-          let currentX = targetX;
-          let currentY = targetY;
-          let prevX = 0;
+          let mouseX = -200;
+          let mouseY = -200;
+          let currentX = mouseX;
+          let currentY = mouseY;
           let facing = 1;
+          let currentAngle = 0;
+          let isMoving = false;
+          let moveTimeout;
 
           window.addEventListener("pointermove", (event) => {
-            targetX = event.clientX + 16;
-            targetY = event.clientY + 12;
-
-            const deltaX = event.clientX - prevX;
-            if (Math.abs(deltaX) > 2) {
-              facing = deltaX >= 0 ? 1 : -1;
-            }
-            prevX = event.clientX;
+            mouseX = event.clientX;
+            mouseY = event.clientY;
+            isMoving = true;
+            clearTimeout(moveTimeout);
+            moveTimeout = setTimeout(() => { isMoving = false; }, 150);
           });
 
           window.addEventListener("pointerdown", () => {
@@ -51,11 +50,43 @@
           });
 
           function followMouse() {
-            currentX += (targetX - currentX) * 0.16;
-            currentY += (targetY - currentY) * 0.16;
+            // Smoothly ease cat position towards mouse
+            currentX += (mouseX - currentX) * 0.16;
+            currentY += (mouseY - currentY) * 0.16;
+
+            const dx = mouseX - currentX;
+            const dy = mouseY - currentY;
+            const dist = Math.hypot(dx, dy);
+
+            if (dist > 3) {
+              // Set horizontal facing based on movement direction
+              if (dx > 1.5) {
+                facing = 1; // Facing right towards cursor
+              } else if (dx < -1.5) {
+                facing = -1; // Facing left towards cursor
+              }
+
+              // Calculate pitch tilt angle towards cursor
+              const rawAngle = Math.atan2(dy, dx) * (180 / Math.PI);
+              let targetTilt = 0;
+              if (facing === 1) {
+                targetTilt = Math.max(-32, Math.min(32, rawAngle));
+              } else {
+                const mirrored = rawAngle > 0 ? (180 - rawAngle) : (-180 - rawAngle);
+                targetTilt = Math.max(-32, Math.min(32, -mirrored));
+              }
+              currentAngle += (targetTilt - currentAngle) * 0.22;
+            } else {
+              // Level out gently when idle
+              currentAngle += (0 - currentAngle) * 0.12;
+            }
+
+            // Offset so kitten trails slightly behind the cursor pointing towards it
+            const offsetX = facing === 1 ? -44 : 8;
+            const offsetY = -16;
 
             mouseCat.style.transform =
-              `translate3d(${currentX}px, ${currentY}px, 0) scaleX(${facing})`;
+              `translate3d(${currentX + offsetX}px, ${currentY + offsetY}px, 0) scaleX(${facing}) rotate(${currentAngle}deg)`;
 
             requestAnimationFrame(followMouse);
           }

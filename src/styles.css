@@ -31,13 +31,14 @@ summary {
   position: fixed;
   top: 0;
   left: 0;
-  width: 76px;
-  height: 48px;
+  width: 74px;
+  height: 45px;
   z-index: 9999;
   pointer-events: none; /* The cat won't block clicks */
   will-change: transform;
   filter: drop-shadow(0 6px 14px rgba(217, 140, 168, 0.42));
   transform-origin: center center;
+  overflow: visible;
 }
 
 .jumping-cat-body {
