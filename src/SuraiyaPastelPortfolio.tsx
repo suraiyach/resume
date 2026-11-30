@@ -1,0 +1,583 @@
+import React, { useState, useEffect } from "react";
+import { InteractiveCat } from "./components/InteractiveCat";
+import { BlushBow } from "./components/BlushBow";
+import "./App.css";
+
+const skills = {
+  "Frontend Engineering": [
+    "React",
+    "Next.js",
+    "TypeScript",
+    "JavaScript (ES6+)",
+    "Tailwind CSS",
+    "Three.js / WebGL",
+    "HTML5 & Semantic DOM",
+    "CSS3 Animations",
+    "Responsive Design"
+  ],
+  "Backend & Systems": [
+    "Node.js",
+    "Express.js",
+    "Python",
+    "FastAPI",
+    "C++",
+    "RESTful APIs",
+    "WebSockets",
+    "System Architecture"
+  ],
+  "Databases & Cloud": [
+    "Supabase",
+    "PostgreSQL",
+    "Prisma ORM",
+    "SQLite",
+    "Docker",
+    "Git & GitHub",
+    "Vercel Deployment",
+    "CI/CD Pipelines"
+  ],
+  "AI, FinTech & Strategy": [
+    "Scikit-Learn (ML)",
+    "LLM APIs & Prompting",
+    "Black–Scholes Options Math",
+    "Product Management",
+    "PRDs & User Stories",
+    "Agile / Scrum Sprints",
+    "A/B Testing (GrowthBook)"
+  ]
+};
+
+const projects = [
+  {
+    number: "01",
+    title: "Interview Coach – AI PM SaaS",
+    category: "Full Stack AI · SaaS Platform",
+    description:
+      "A full-stack AI-driven product management interview preparation platform. Evaluates candidate responses across five core dimensions with targeted interview tracks, streaming real-time voice/text feedback, and downloadable evaluation scorecards.",
+    tech: ["React", "TypeScript", "Next.js", "GenAI", "TailwindCSS", "Node.js"],
+    liveLink: "https://pm-interview-five.vercel.app/",
+    githubLink: "https://github.com/suraiyach/AI-Interview-Prep-Platform-SaaS"
+  },
+  {
+    number: "02",
+    title: "Black–Scholes Quantitative Options Engine",
+    category: "FinTech · Quantitative Systems & Python",
+    description:
+      "A high-performance National Stock Exchange (NSE) options pricing engine and quantitative risk dashboard. Computes real-time Greeks (Delta, Gamma, Vega, Theta, Rho) with interactive 3D volatility surface visualizations and FastAPI backend.",
+    tech: ["Python", "FastAPI", "Next.js", "TypeScript", "NumPy", "Quantitative Math"],
+    liveLink: "https://github.com/suraiyach/black-scholes-model",
+    githubLink: "https://github.com/suraiyach/black-scholes-model"
+  },
+  {
+    number: "03",
+    title: "TraceX & TraceX Sentinel",
+    category: "Cybersecurity · AI Forensics & Cloud SOC",
+    description:
+      "A zero-trust telemetry and cloud forensics platform cutting enterprise alert fatigue by 48%. Ingests browser activity sessions, executes Isolation Forest anomaly scoring in Python, and enforces SHA-256 chain-of-custody verification with Supabase.",
+    tech: ["Python", "Supabase", "PostgreSQL", "Scikit-Learn", "Chrome API", "REST APIs"],
+    liveLink: "https://cgckgmyyvztgvpvokiff.supabase.co",
+    githubLink: "https://github.com/suraiyach"
+  },
+  {
+    number: "04",
+    title: "J.A.R.V.I.S. – 3D Holographic Voice Assistant",
+    category: "Conversational AI · Three.js & Systems",
+    description:
+      "An Iron Man-inspired browser voice assistant featuring a dynamic audio-reactive 3D holographic WebGL HUD, local Claude Code bridge, WebSocket streaming, and real-time autonomous local tool calling.",
+    tech: ["React 19", "Three.js", "WebSockets", "Claude API", "Picovoice", "Vite"],
+    liveLink: "https://github.com/suraiyach/jarvis",
+    githubLink: "https://github.com/suraiyach/jarvis"
+  },
+  {
+    number: "05",
+    title: "Peakacu – High-Velocity E-Commerce Engine",
+    category: "Full Stack Web · Conversion UX Architecture",
+    description:
+      "A high-speed instant delivery discovery platform featuring sub-millisecond Levenshtein fuzzy product search, persistent DOM state basket dialog, and an optimized checkout sequence reducing drop-off by 35%.",
+    tech: ["JavaScript", "HTML5", "CSS3", "DOM State Machine", "UX Architecture"],
+    liveLink: "https://github.com/suraiyach",
+    githubLink: "https://github.com/suraiyach"
+  },
+  {
+    number: "06",
+    title: "GrowthBook – Experimentation & Feature Flagging",
+    category: "Product Engineering · Statistical Testing",
+    description:
+      "Feature flagging and quantitative experimentation architecture enabling multi-variate A/B test deployments, user segmentation, and real-time statistical significance tracking.",
+    tech: ["TypeScript", "Next.js", "REST APIs", "Statistical Testing", "CI/CD"],
+    liveLink: "https://github.com/suraiyach/growthbook",
+    githubLink: "https://github.com/suraiyach/growthbook"
+  }
+];
+
+interface Certificate {
+  title: string;
+  issuer: string;
+  date: string;
+  credentialId: string;
+  description: string;
+  image?: string;
+}
+
+const certificates: Certificate[] = [
+  {
+    title: "National Championship Team Captain (Karnataka)",
+    issuer: "Tug-of-War Federation of India (TWFI) · Ministry of Youth Affairs & Sports, Govt. of India",
+    date: "July 2019",
+    credentialId: "TWFI/2019-20/0037",
+    description:
+      "Appointed Team Captain representing Karnataka State at the 21st Sub-Junior National Championships in Agra, UP. Sanctioned by TWFI (Recognized by Ministry of Youth Affairs & Sports, Govt. of India & Olympic IOC-affiliated TWIF). Led the state contingent across tournament brackets.",
+    image: "/certificates/tug-of-war-national.jpg"
+  },
+  {
+    title: "The Product Management Masterclass",
+    issuer: "Udemy / Product School",
+    date: "Sept 2026",
+    credentialId: "UC-3b56a42a-a006-4447-b8f9-4673322ecf2c",
+    description:
+      "Comprehensive masterclass (30.5 hours) covering agile workflows, sprint cadences, user personas, PRD documentation, product discovery, and growth metrics.",
+    image: "/certificates/udemy_pm_certificate.jpg"
+  },
+  {
+    title: "Executive Diploma in Digital Marketing & Growth",
+    issuer: "UniAthena & Cambridge CIQ (UK)",
+    date: "Sept 2026",
+    credentialId: "CIQ-ATHENA-MKT-2026",
+    description:
+      "Accredited Cambridge International Qualifications (UK) diploma focusing on digital conversion, organic discovery funnels, consumer behavioral analytics, and performance channels.",
+    image: "/certificates/uniathena_marketing_certificate.jpg"
+  },
+  {
+    title: "Full Stack Software Developer Specialization",
+    issuer: "Meta / Coursera",
+    date: "2024",
+    credentialId: "META-FS-88124",
+    description:
+      "In-depth professional certification covering React client-side architectures, Node.js backend services, database normalization, REST APIs, and version control."
+  },
+  {
+    title: "Database Architecture with Supabase & PostgreSQL",
+    issuer: "Supabase COE & PostgreSQL",
+    date: "2024",
+    credentialId: "SP-88319",
+    description:
+      "Advanced mastery in PostgreSQL relational schema design, Row-Level Security (RLS) policies, real-time change data capture, and serverless edge functions."
+  },
+  {
+    title: "Machine Learning & Cybersecurity Forensics",
+    issuer: "DeepLearning.AI",
+    date: "2024",
+    credentialId: "DL-908234",
+    description:
+      "Supervised & unsupervised learning models, Isolation Forests, Random Forest classifiers, and statistical feature engineering for enterprise incident triage."
+  },
+  {
+    title: "Agile & Scrum Team Leadership",
+    issuer: "BMSIT Center of Excellence",
+    date: "2023",
+    credentialId: "AG-77124",
+    description:
+      "Sprint planning facilitation, backlog grooming, cross-functional engineering leadership, and user story mapping for collaborative software delivery."
+  }
+];
+
+export const SuraiyaPastelPortfolio: React.FC = () => {
+  const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
+  const [profilePic, setProfilePic] = useState<string>("/profile.jpg");
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    const saved = localStorage.getItem('suraiya_theme');
+    if (saved === 'dark' || saved === 'light') return saved;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  });
+
+  useEffect(() => {
+    localStorage.setItem('suraiya_theme', theme);
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prev => (prev === 'light' ? 'dark' : 'light'));
+  };
+
+  return (
+    <div className={`site ${theme === 'dark' ? 'dark-theme' : ''}`} data-theme={theme}>
+      <nav className="navbar">
+        <a href="#home" className="logo" style={{ display: 'inline-flex', alignItems: 'center' }}>
+          suraiya<span>.</span>
+          <BlushBow size={32} rotate={10} style={{ marginLeft: '6px' }} />
+        </a>
+        <div className="nav-links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#certificates">Certificates</a>
+          <a href="#education">Education</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div className="nav-actions">
+          <button
+            className="theme-toggle-btn"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+          >
+            <span>{theme === 'dark' ? '☀️' : '🌙'}</span>
+            <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
+          </button>
+          <a
+            className="nav-cta"
+            href="/Suraiya_CH_Resume.pdf"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Resume ↗
+          </a>
+        </div>
+      </nav>
+
+      <main>
+        <section className="hero" id="home">
+          <div className="hero-copy">
+            <div className="availability">
+              <span className="dot"></span>
+              AVAILABLE FOR FULL STACK &amp; INTERNSHIP ROLES
+            </div>
+            <p className="eyebrow" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+              <BlushBow size={26} rotate={-8} />
+              <span>HELLO, I'M</span>
+            </p>
+            <h1>
+              Suraiya <span>C H.</span>
+            </h1>
+            <h2>Full Stack Developer &amp; Product Thinker.</h2>
+            <p className="hero-description">
+              Computer Science undergraduate at BMSIT&amp;M, Bengaluru. I engineer
+              robust full-stack web applications, AI-powered systems, and quantitative
+              financial tools—bridging deep technical implementation with intuitive product design.
+            </p>
+            <div className="hero-buttons">
+              <a className="primary-btn" href="#projects">
+                Explore my work ↗
+              </a>
+              <a className="secondary-btn" href="#contact">
+                Let's connect
+              </a>
+            </div>
+
+            {/* Quick Hero Social Pills */}
+            <div className="hero-social-links">
+              <a
+                href="https://github.com/suraiyach"
+                target="_blank"
+                rel="noreferrer"
+                className="hero-social-pill"
+              >
+                <span>GitHub ↗</span>
+              </a>
+              <a
+                href="https://linkedin.com/in/suraiyach"
+                target="_blank"
+                rel="noreferrer"
+                className="hero-social-pill"
+              >
+                <span>LinkedIn ↗</span>
+              </a>
+              <a
+                href="/Suraiya_CH_Resume.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="hero-social-pill"
+              >
+                <span>Resume PDF ↗</span>
+              </a>
+            </div>
+
+            <div className="hero-meta">
+              <span>📍 Bengaluru, India</span>
+              <span>Computer Science &amp; Engineering · BMSIT&amp;M</span>
+            </div>
+          </div>
+
+          <div className="profile-side">
+            <div className="profile-frame">
+              {/* Pinterest-Worthy Aesthetic Blush Pink Ribbon Bow */}
+              <BlushBow size={82} rotate={-14} className="profile-bow-accent" />
+              <img
+                src={profilePic}
+                alt="Suraiya CH - Full Stack Developer & Team Captain"
+                title="Suraiya CH"
+              />
+              <span className="profile-star">✳</span>
+            </div>
+            <div className="profile-note">
+              <span>currently building</span>
+              <strong>Ideas into impact ♡</strong>
+            </div>
+
+            {/* Interactive 3D Fluffy Orange Cat Desk Companion */}
+            <InteractiveCat />
+          </div>
+        </section>
+
+        <div className="ticker">
+          <span>
+            FULL STACK ENGINEERING ✳ REACT &amp; NEXT.JS ✳ PYTHON &amp; FASTAPI ✳ SUPABASE &amp; POSTGRESQL ✳ SYSTEM DESIGN ✳{" "}
+          </span>
+        </div>
+
+        <section className="section about" id="about">
+          <div className="section-label">01 / ABOUT ME</div>
+          <div className="section-content">
+            <h2>
+              Engineering systems <span>from scratch.</span>
+            </h2>
+            <p className="large-text">
+              I build full-stack web applications, AI tools, and quantitative models that solve genuine friction.
+            </p>
+            <p>
+              I am a Computer Science &amp; Engineering scholar at BMS Institute of
+              Technology and Management, Bengaluru. My background spans both client-side performance (React, Next.js, TypeScript, Tailwind, Three.js) and solid backend architectures (Node.js, Express, Python, FastAPI, Supabase, PostgreSQL).
+            </p>
+            <p>
+              Whether it is orchestrating zero-trust security telemetry, creating interactive 3D WebGL interfaces, or training predictive anomaly models, I take end-to-end ownership from initial database schema and API design through to responsive UI polish.
+            </p>
+          </div>
+        </section>
+
+        <section className="section skills" id="skills">
+          <div className="section-label">02 / MY TOOLKIT</div>
+          <div className="section-content">
+            <h2>
+              Full Stack <span>Tech Stack.</span>
+            </h2>
+            <div className="skill-grid">
+              {Object.entries(skills).map(([category, items]) => (
+                <div className="skill-card" key={category}>
+                  <h3>{category}</h3>
+                  <div className="tags">
+                    {items.map((item) => (
+                      <span key={item}>{item}</span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section projects" id="projects">
+          <div className="section-label">03 / SELECTED WORK</div>
+          <div className="section-content">
+            <h2>
+              Featured <span>Projects &amp; Code.</span>
+            </h2>
+            <div className="project-list">
+              {projects.map((project) => (
+                <article className="project-card" key={project.number}>
+                  <span className="project-number">{project.number}</span>
+                  <div className="project-info">
+                    <p className="category">{project.category}</p>
+                    <h3>{project.title}</h3>
+                    <p>{project.description}</p>
+                    <div className="tags">
+                      {project.tech.map((t) => (
+                        <span key={t}>{t}</span>
+                      ))}
+                    </div>
+                    
+                    <div className="project-links">
+                      {project.liveLink && (
+                        <a
+                          href={project.liveLink}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="project-link-primary"
+                        >
+                          Explore Live ↗
+                        </a>
+                      )}
+                      {project.githubLink && (
+                        <a
+                          href={project.githubLink}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="project-link-github"
+                        >
+                          <span>GitHub</span>
+                          <span>↗</span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 04 / CERTIFICATIONS SECTION */}
+        <section className="section certificates" id="certificates">
+          <div className="section-label">04 / CERTIFICATIONS</div>
+          <div className="section-content">
+            <h2>
+              Accreditations &amp; <span>Verified Skills.</span>
+            </h2>
+            <div className="cert-grid">
+              {certificates.map((cert) => (
+                <div className="cert-card" key={cert.credentialId}>
+                  <div>
+                    <div className="cert-header">
+                      <span className="cert-issuer">{cert.issuer}</span>
+                      <span className="cert-date">{cert.date}</span>
+                    </div>
+                    <h3>{cert.title}</h3>
+                    <p className="cert-desc">{cert.description}</p>
+                  </div>
+                  
+                  <div className="cert-footer">
+                    <span className="cert-id">ID: {cert.credentialId}</span>
+                    <button
+                      className="cert-inspect-btn"
+                      onClick={() => setSelectedCert(cert)}
+                    >
+                      <span>Inspect Credential</span>
+                      <span>↗</span>
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section education" id="education">
+          <div className="section-label">05 / EDUCATION</div>
+          <div className="section-content">
+            <h2>
+              Academic <span>Foundation.</span>
+            </h2>
+            <div className="education-card">
+              <p className="category">2024 — 2028 · B.E. DEGREE</p>
+              <h3>BMS Institute of Technology and Management</h3>
+              <p>Bachelor of Engineering</p>
+              <strong>Computer Science and Engineering</strong>
+              <p className="muted">Bengaluru, Karnataka, India • 9.24 CGPA (Top 2% of Class)</p>
+              <div className="tags">
+                {[
+                  "Data Structures & Algorithms",
+                  "Database Management Systems (DBMS)",
+                  "Operating Systems",
+                  "Computer Networks",
+                  "Software Engineering & Agile"
+                ].map((t) => (
+                  <span key={t}>{t}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="contact-section" id="contact">
+          <p className="eyebrow">06 / GET IN TOUCH</p>
+          <h2>
+            Have a project or opportunity?
+            <br />
+            <span>Let's collaborate.</span>
+          </h2>
+          <p>
+            I am currently open to full-stack engineering roles, internships, and technical collaborations.
+          </p>
+          <a className="primary-btn" href="mailto:suraiyach7@gmail.com">
+            Say hello ↗
+          </a>
+          <div className="contact-links">
+            <a href="mailto:suraiyach7@gmail.com">Email</a>
+            <a
+              href="https://github.com/suraiyach"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub (@suraiyach)
+            </a>
+            <a
+              href="https://linkedin.com/in/suraiyach"
+              target="_blank"
+              rel="noreferrer"
+            >
+              LinkedIn
+            </a>
+            <a
+              href="https://instagram.com/surrayaa_"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Instagram
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <a href="#home" className="logo" style={{ display: 'inline-flex', alignItems: 'center' }}>
+          suraiya<span>.</span>
+          <BlushBow size={32} rotate={10} style={{ marginLeft: '6px' }} />
+        </a>
+        <p>Full Stack Developer • Designed with curiosity and a little bit of pink ♡</p>
+        <p>© {new Date().getFullYear()} Suraiya C H</p>
+      </footer>
+
+      {/* Interactive Certificate Inspection Modal */}
+      {selectedCert && (
+        <div className="cert-modal-backdrop" onClick={() => setSelectedCert(null)}>
+          <div className="cert-modal-content" onClick={(e) => e.stopPropagation()}>
+            <button className="cert-modal-close" onClick={() => setSelectedCert(null)}>
+              ✕
+            </button>
+            <div className="cert-header">
+              <span className="cert-issuer">{selectedCert.issuer}</span>
+              <span className="cert-date">{selectedCert.date}</span>
+            </div>
+            <h2>{selectedCert.title}</h2>
+            <p className="cert-desc">{selectedCert.description}</p>
+            
+            {selectedCert.image ? (
+              <img
+                src={selectedCert.image}
+                alt={selectedCert.title}
+                className="cert-modal-image"
+              />
+            ) : (
+              <div style={{
+                background: "var(--pink-soft)",
+                padding: "24px",
+                borderRadius: "12px",
+                margin: "16px 0",
+                border: "1px dashed var(--pink)"
+              }}>
+                <p style={{ fontSize: "13px", color: "var(--muted)" }}>
+                  Verified digital credential issued under institutional verification standards.
+                </p>
+              </div>
+            )}
+            
+            <div className="cert-footer">
+              <span className="cert-id">Credential Verification ID: {selectedCert.credentialId}</span>
+              {selectedCert.image && (
+                <a
+                  href={selectedCert.image}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="primary-btn"
+                  style={{ padding: "8px 16px", fontSize: "11px" }}
+                >
+                  Open Full Image ↗
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default SuraiyaPastelPortfolio;
