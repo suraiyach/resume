@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react";
+import { Instagram, Music } from "lucide-react";
 import { DuoCats } from "./components/DuoCats";
 import { BlushBow } from "./components/BlushBow";
+import { SpotifyWidget } from "./components/SpotifyWidget";
 import "./App.css";
 
 const skills = {
@@ -282,6 +284,22 @@ export const SuraiyaPastelPortfolio: React.FC = () => {
                 <span>LinkedIn ↗</span>
               </a>
               <a
+                href="https://www.instagram.com/surrayaa_/"
+                target="_blank"
+                rel="noreferrer"
+                className="hero-social-pill hero-social-instagram"
+              >
+                <Instagram size={14} />
+                <span>@surrayaa_ ↗</span>
+              </a>
+              <a
+                href="#spotify"
+                className="hero-social-pill hero-social-spotify"
+              >
+                <Music size={14} />
+                <span>Spotify ♪</span>
+              </a>
+              <a
                 href="/Suraiya_CH_Resume.pdf"
                 target="_blank"
                 rel="noreferrer"
@@ -295,6 +313,9 @@ export const SuraiyaPastelPortfolio: React.FC = () => {
               <span>📍 Bengaluru, India</span>
               <span>Computer Science &amp; Engineering · BMSIT&amp;M</span>
             </div>
+
+            {/* Spotify Connect & Empire State Of Mind Player */}
+            <SpotifyWidget theme={theme} />
           </div>
 
           <div className="profile-side">
@@ -506,11 +527,18 @@ export const SuraiyaPastelPortfolio: React.FC = () => {
               LinkedIn
             </a>
             <a
-              href="https://instagram.com/surrayaa_"
+              href="https://www.instagram.com/surrayaa_/"
               target="_blank"
               rel="noreferrer"
             >
-              Instagram
+              Instagram (@surrayaa_)
+            </a>
+            <a
+              href="https://open.spotify.com/track/2igwFfvr1OAGX9SKDCPBwO"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Spotify (Empire State Of Mind)
             </a>
           </div>
         </section>
