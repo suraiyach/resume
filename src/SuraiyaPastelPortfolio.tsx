@@ -182,7 +182,7 @@ const certificates: Certificate[] = [
 
 export const SuraiyaPastelPortfolio: React.FC = () => {
   const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
-  const [profilePic, setProfilePic] = useState<string>("/profile.jpg");
+  const [profilePic] = useState<string>("/profile-blazer.jpg");
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     const saved = localStorage.getItem('suraiya_theme');
     if (saved === 'dark' || saved === 'light') return saved;
