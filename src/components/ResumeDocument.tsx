@@ -134,6 +134,10 @@ export const ResumeDocument: React.FC<ResumeDocumentProps> = ({ onBack }) => {
               <span className="font-semibold text-neutral-900">Technologies / Frameworks: </span>
               React.js, Next.js, Node.js, Express.js, Supabase, PostgreSQL, Scikit-Learn, Tailwind CSS, Three.js, REST APIs, Agile / Scrum
             </p>
+            <p>
+              <span className="font-semibold text-neutral-900">Networking &amp; Cybersecurity (Cisco): </span>
+              Cisco Packet Tracer, Ethical Hacking, Vulnerability Assessment, TCP/IP Routing &amp; Switching, Zero-Trust Telemetry
+            </p>
           </div>
         </section>
 
@@ -322,13 +326,21 @@ export const ResumeDocument: React.FC<ResumeDocumentProps> = ({ onBack }) => {
         </section>
 
         {/* ===================================================================
-            SECTION 5: HONORS & METRICS
+            SECTION 5: CISCO CREDENTIALS, CERTIFICATIONS & HONORS
             =================================================================== */}
         <section>
           <h2 className="text-sm font-bold uppercase tracking-wider text-neutral-900 border-b border-neutral-300 pb-1 mb-2">
-            Honors &amp; Algorithmic Metrics
+            Cisco Credentials, Certifications &amp; Honors
           </h2>
-          <div className="text-xs text-neutral-700 leading-relaxed">
+          <div className="text-xs text-neutral-700 leading-relaxed space-y-1">
+            <p>
+              • <span className="font-bold text-neutral-900">Cisco Networking Academy (Nov 2026): </span>
+              Ethical Hacker (ID: fa3cff5b-5aa0-4d35-8fac-9a1e28ce8448), Exploring Networking with Cisco Packet Tracer (ID: 327c1c87-2671-4649-9678-25fd80835ec8), Getting Started with Cisco Packet Tracer (ID: 4c88d889-5c16-4377-8019-6d2a45e3893f).
+            </p>
+            <p>
+              • <span className="font-bold text-neutral-900">Product &amp; Software Certifications: </span>
+              Meta Full Stack Software Developer Specialization, The Product Management Masterclass (Udemy), Executive Diploma in Digital Marketing &amp; Growth (Cambridge CIQ &amp; UniAthena).
+            </p>
             <p>
               • <span className="font-bold text-neutral-900">650+ Problems Solved: </span>
               Data structures, algorithms, graph theory, and dynamic programming across competitive coding platforms.

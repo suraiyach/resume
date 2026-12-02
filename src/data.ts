@@ -223,6 +223,24 @@ export const PORTFOLIO_DATA = {
     ] as AwardCounter[],
     certifications: [
       {
+        title: "Ethical Hacker",
+        issuer: "Cisco Networking Academy",
+        date: "Nov 2026",
+        credentialId: "fa3cff5b-5aa0-4d35-8fac-9a1e28ce8448",
+      },
+      {
+        title: "Exploring Networking with Cisco Packet Tracer",
+        issuer: "Cisco Networking Academy",
+        date: "Nov 2026",
+        credentialId: "327c1c87-2671-4649-9678-25fd80835ec8",
+      },
+      {
+        title: "Getting Started with Cisco Packet Tracer",
+        issuer: "Cisco Networking Academy",
+        date: "Nov 2026",
+        credentialId: "4c88d889-5c16-4377-8019-6d2a45e3893f",
+      },
+      {
         title: "Product Management Foundations",
         issuer: "Product School / Mentorship",
         date: "2025",

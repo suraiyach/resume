@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from "react";
-import { Instagram, Music } from "lucide-react";
+import { Instagram, Music, ShieldCheck } from "lucide-react";
 import { DuoCats } from "./components/DuoCats";
 import { BlushBow } from "./components/BlushBow";
 import { SpotifyWidget } from "./components/SpotifyWidget";
+import { Studio3DShowcase } from "./components/Studio3DShowcase";
 import "./App.css";
 
 const skills = {
@@ -17,27 +18,28 @@ const skills = {
     "CSS3 Animations",
     "Responsive Design"
   ],
-  "Backend & Systems": [
+  "Backend & Cloud Systems": [
     "Node.js",
     "Express.js",
     "Python",
     "FastAPI",
     "C++",
-    "RESTful APIs",
-    "WebSockets",
-    "System Architecture"
-  ],
-  "Databases & Cloud": [
-    "Supabase",
-    "PostgreSQL",
-    "Prisma ORM",
-    "SQLite",
+    "Supabase & PostgreSQL",
     "Docker",
     "Git & GitHub",
-    "Vercel Deployment",
     "CI/CD Pipelines"
   ],
-  "AI, FinTech & Strategy": [
+  "Cisco Networking & Cybersecurity": [
+    "Ethical Hacking (Cisco)",
+    "Cisco Packet Tracer",
+    "TCP/IP Routing & Switching",
+    "Vulnerability Assessment",
+    "Penetration Testing",
+    "Network Simulation",
+    "Zero-Trust Telemetry",
+    "Row-Level Security (RLS)"
+  ],
+  "AI, FinTech & Product": [
     "Scikit-Learn (ML)",
     "LLM APIs & Prompting",
     "Black–Scholes Options Math",
@@ -122,6 +124,33 @@ interface Certificate {
 
 const certificates: Certificate[] = [
   {
+    title: "Ethical Hacker",
+    issuer: "Cisco Networking Academy",
+    date: "22 Nov 2026",
+    credentialId: "fa3cff5b-5aa0-4d35-8fac-9a1e28ce8448",
+    description:
+      "Completed hands-on Cisco Networking Academy ethical hacking curriculum covering reconnaissance, vulnerability scanning, exploitation techniques, wireless/IoT security assessments, and remediation reporting.",
+    image: "/certificates/cisco_ethical_hacker.jpg"
+  },
+  {
+    title: "Exploring Networking with Cisco Packet Tracer",
+    issuer: "Cisco Networking Academy",
+    date: "15 Nov 2026",
+    credentialId: "327c1c87-2671-4649-9678-25fd80835ec8",
+    description:
+      "Built and simulated multi-device enterprise network topologies in Cisco Packet Tracer—configuring IPv4/IPv6 addressing, routing & switching protocols, wireless deployments, and packet flow diagnostics.",
+    image: "/certificates/cisco_exploring_networking.jpg"
+  },
+  {
+    title: "Getting Started with Cisco Packet Tracer",
+    issuer: "Cisco Networking Academy",
+    date: "15 Nov 2026",
+    credentialId: "4c88d889-5c16-4377-8019-6d2a45e3893f",
+    description:
+      "Mastered foundational Cisco Packet Tracer simulation environments, router/switch interfaces, IoT smart-device interconnections, and end-to-end connectivity verification labs.",
+    image: "/certificates/cisco_getting_started_packet_tracer.jpg"
+  },
+  {
     title: "National Championship Team Captain (Karnataka)",
     issuer: "Tug-of-War Federation of India (TWFI) · Ministry of Youth Affairs & Sports, Govt. of India",
     date: "July 2019",
@@ -184,7 +213,7 @@ const certificates: Certificate[] = [
 
 export const SuraiyaPastelPortfolio: React.FC = () => {
   const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
-  const [profilePic] = useState<string>("/profile-blazer.jpg");
+  const [profilePic] = useState<string>("/profile-red.jpg");
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     const saved = localStorage.getItem('suraiya_theme');
     if (saved === 'dark' || saved === 'light') return saved;
@@ -208,6 +237,7 @@ export const SuraiyaPastelPortfolio: React.FC = () => {
           <BlushBow size={32} rotate={10} style={{ marginLeft: '6px' }} />
         </a>
         <div className="nav-links">
+          <a href="#studio-3d">3D Studio</a>
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
@@ -341,9 +371,12 @@ export const SuraiyaPastelPortfolio: React.FC = () => {
 
         <div className="ticker">
           <span>
-            FULL STACK ENGINEERING ✳ REACT &amp; NEXT.JS ✳ PYTHON &amp; FASTAPI ✳ SUPABASE &amp; POSTGRESQL ✳ SYSTEM DESIGN ✳{" "}
+            FULL STACK ENGINEERING ✳ REACT &amp; NEXT.JS ✳ CISCO ETHICAL HACKING ✳ PACKET TRACER ✳ PYTHON &amp; FASTAPI ✳ SUPABASE &amp; POSTGRESQL ✳{" "}
           </span>
         </div>
+
+        {/* Interactive 3D Rim-Lit Glossy Orbs & Tilted Showcase (DarkFeather 3D inspired) */}
+        <Studio3DShowcase onInspectCisco={() => setSelectedCert(certificates[0])} />
 
         <section className="section about" id="about">
           <div className="section-label">01 / ABOUT ME</div>
@@ -442,6 +475,25 @@ export const SuraiyaPastelPortfolio: React.FC = () => {
             <h2>
               Accreditations &amp; <span>Verified Skills.</span>
             </h2>
+            <div className="cisco-connected-banner">
+              <div className="cisco-banner-left">
+                <span className="cisco-badge-icon">
+                  <ShieldCheck size={16} />
+                </span>
+                <div>
+                  <strong>Cisco Networking Academy Connected</strong>
+                  <span>3 verified credentials · Ethical Hacker &amp; Packet Tracer Labs</span>
+                </div>
+              </div>
+              <a
+                href="https://www.netacad.com"
+                target="_blank"
+                rel="noreferrer"
+                className="cisco-banner-link"
+              >
+                Cisco NetAcad ↗
+              </a>
+            </div>
             <div className="cert-grid">
               {certificates.map((cert) => (
                 <div className="cert-card" key={cert.credentialId}>

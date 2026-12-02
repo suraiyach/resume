@@ -74,8 +74,8 @@ def build_resume(output_path):
         'Body',
         parent=styles['Normal'],
         fontName='Helvetica',
-        fontSize=8.2,
-        leading=10.8,
+        fontSize=8.0,
+        leading=10.3,
         textColor=colors.HexColor('#1e293b')
     )
 
@@ -125,11 +125,11 @@ def build_resume(output_path):
     story.append(Spacer(1, 3))
     edu_table = Table([
         [
-            Paragraph('<b>BMS Institute of Technology & Management (BMSIT&M)</b> — Bengaluru, India', body_style),
+            Paragraph('<b>BMS Institute of Technology &amp; Management (BMSIT&amp;M)</b> — Bengaluru, India', body_style),
             Paragraph('<b>2023 – 2027</b>', right_style)
         ],
         [
-            Paragraph('Bachelor of Engineering in Computer Science & Engineering &nbsp;•&nbsp; <b>CGPA: 9.24 / 10.0</b> (Top 2% of Cohort)', body_style),
+            Paragraph('Bachelor of Engineering in Computer Science &amp; Engineering &nbsp;•&nbsp; <b>CGPA: 9.24 / 10.0</b> (Top 2% of Cohort)', body_style),
             Paragraph('Expected June 2027', right_style)
         ]
     ], colWidths=[420, 120])
@@ -151,6 +151,7 @@ def build_resume(output_path):
         [Paragraph('<b>Frontend:</b>', body_style), Paragraph('React, Next.js, Tailwind CSS, Redux Toolkit, Three.js, WebGL, Vite, Responsive UI', body_style)],
         [Paragraph('<b>Backend & APIs:</b>', body_style), Paragraph('Node.js, Express, FastAPI, RESTful API Design, JWT Authentication, Microservices', body_style)],
         [Paragraph('<b>Databases & Cloud:</b>', body_style), Paragraph('PostgreSQL, Supabase, Redis, Docker, Git, GitHub Actions, AWS S3 / Cloud Deployment', body_style)],
+        [Paragraph('<b>Networking & Security:</b>', body_style), Paragraph('Cisco Packet Tracer, Ethical Hacking, Vulnerability Assessment, TCP/IP Routing & Switching, Zero-Trust Telemetry', body_style)],
     ]
     skills_table = Table(skills_data, colWidths=[105, 435])
     skills_table.setStyle(TableStyle([
@@ -237,13 +238,16 @@ def build_resume(output_path):
 
     story.append(Spacer(1, 4))
 
-    # 6. Certifications
-    story.append(make_section('Professional Certifications'))
+    # 6. Certifications & Coursework
+    story.append(make_section('Cisco Credentials & Professional Certifications'))
     story.append(Spacer(1, 3))
     certs = [
-        '<b>Meta Full Stack Software Developer Specialization</b> — Meta / Coursera (Client-side & Server-side Architectures, React, Node.js)',
-        '<b>The Product Management Masterclass</b> — Udemy / Product School (30.5 hours: Agile Sprints, PRDs, Product Discovery, Growth Metrics)',
-        '<b>Executive Diploma in Digital Marketing & Growth</b> — Cambridge CIQ & UniAthena (UK Accredited: Behavioral Funnels, Conversion Analytics)'
+        '<b>Ethical Hacker</b> — Cisco Networking Academy (Nov 2026 | ID: fa3cff5b-5aa0-4d35-8fac-9a1e28ce8448: Recon, Exploitation, Penetration Testing)',
+        '<b>Exploring Networking with Cisco Packet Tracer</b> — Cisco Networking Academy (Nov 2026 | ID: 327c1c87-2671-4649-9678-25fd80835ec8)',
+        '<b>Getting Started with Cisco Packet Tracer</b> — Cisco Networking Academy (Nov 2026 | ID: 4c88d889-5c16-4377-8019-6d2a45e3893f)',
+        '<b>Meta Full Stack Software Developer Specialization</b> — Meta / Coursera (React, Node.js, REST APIs, Databases)',
+        '<b>The Product Management Masterclass</b> — Udemy / Product School (30.5 hrs: Agile Sprints, PRDs, Growth Metrics)',
+        '<b>Executive Diploma in Digital Marketing & Growth</b> — Cambridge CIQ & UniAthena (Conversion Analytics, Funnels)'
     ]
     for c in certs:
         story.append(Paragraph(f'• {c}', bullet_style))
