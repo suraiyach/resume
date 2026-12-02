@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Instagram, Music, ShieldCheck } from "lucide-react";
+import { Instagram, Music, ShieldCheck, LayoutGrid, AlignLeft, ArrowUpRight } from "lucide-react";
 import { DuoCats } from "./components/DuoCats";
 import { BlushBow } from "./components/BlushBow";
 import { SpotifyWidget } from "./components/SpotifyWidget";
@@ -219,6 +219,7 @@ const certificates: Certificate[] = [
 export const SuraiyaPastelPortfolio: React.FC = () => {
   const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
   const [isElaraOpen, setIsElaraOpen] = useState<boolean>(false);
+  const [projectLayout, setProjectLayout] = useState<"grid" | "list">("grid");
   const [profilePic] = useState<string>("/profile-red.jpg");
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     const saved = localStorage.getItem('suraiya_theme');
@@ -435,59 +436,146 @@ export const SuraiyaPastelPortfolio: React.FC = () => {
         <section className="section projects" id="projects">
           <div className="section-label">03 / SELECTED WORK</div>
           <div className="section-content">
-            <h2>
-              Featured <span>Projects &amp; Code.</span>
-            </h2>
-            <div className="project-list">
-              {projects.map((project) => (
-                <article className="project-card" key={project.number}>
-                  <span className="project-number">{project.number}</span>
-                  <div className="project-info">
-                    {project.thumbnail && (
-                      <div className="project-thumb">
+            <div className="projects-header-row">
+              <h2>
+                Featured <span>Projects &amp; Code.</span>
+              </h2>
+              <div className="projects-layout-toggle" role="group" aria-label="Projects layout toggle">
+                <button
+                  type="button"
+                  className={projectLayout === "list" ? "active" : ""}
+                  onClick={() => setProjectLayout("list")}
+                  aria-label="List view"
+                  title="List view"
+                >
+                  <AlignLeft size={16} />
+                </button>
+                <button
+                  type="button"
+                  className={projectLayout === "grid" ? "active" : ""}
+                  onClick={() => setProjectLayout("grid")}
+                  aria-label="Grid view"
+                  title="Grid view"
+                >
+                  <LayoutGrid size={16} />
+                </button>
+              </div>
+            </div>
+
+            {projectLayout === "grid" ? (
+              <div className="project-grid-view">
+                {projects.map((project, idx) => (
+                  <article className="project-grid-card" key={project.number}>
+                    <a
+                      href={project.liveLink || project.githubLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="project-thumb project-grid-thumb"
+                    >
+                      {project.thumbnail ? (
                         <img
                           src={project.thumbnail}
                           alt={`${project.title} preview thumbnail`}
                           loading="lazy"
                         />
-                      </div>
-                    )}
-                    <p className="category">{project.category}</p>
-                    <h3>{project.title}</h3>
-                    <p>{project.description}</p>
-                    <div className="tags">
-                      {project.tech.map((t) => (
-                        <span key={t}>{t}</span>
-                      ))}
-                    </div>
-                    
-                    <div className="project-links">
-                      {project.liveLink && (
+                      ) : (
+                        <div className={`project-thumb-mesh ${idx % 2 === 0 ? "mesh-a" : "mesh-b"}`}>
+                          <span>{project.title.split("–")[0].trim()}</span>
+                        </div>
+                      )}
+                    </a>
+
+                    <div className="project-grid-head">
+                      <h3>{project.title}</h3>
+                      {(project.liveLink || project.githubLink) && (
                         <a
-                          href={project.liveLink}
+                          href={project.liveLink || project.githubLink}
                           target="_blank"
                           rel="noreferrer"
-                          className="project-link-primary"
+                          className="project-grid-arrow"
+                          aria-label={`Open ${project.title}`}
                         >
-                          Explore Live ↗
+                          <ArrowUpRight size={17} />
                         </a>
                       )}
+                    </div>
+
+                    <p className="project-grid-sub">{project.category}</p>
+                    <p className="project-grid-desc">{project.description}</p>
+
+                    <div className="project-grid-footer">
+                      <div className="project-grid-tags">
+                        {project.tech.slice(0, 4).map((t) => (
+                          <span key={t}>{t}</span>
+                        ))}
+                      </div>
                       {project.githubLink && (
                         <a
                           href={project.githubLink}
                           target="_blank"
                           rel="noreferrer"
-                          className="project-link-github"
+                          className="project-grid-status"
                         >
-                          <span>GitHub</span>
-                          <span>↗</span>
+                          <span className="status-dot" />
+                          <span>GitHub ↗</span>
                         </a>
                       )}
                     </div>
-                  </div>
-                </article>
-              ))}
-            </div>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <div className="project-list">
+                {projects.map((project) => (
+                  <article className="project-card" key={project.number}>
+                    <span className="project-number">{project.number}</span>
+                    <div className="project-info">
+                      {project.thumbnail && (
+                        <div className="project-thumb">
+                          <img
+                            src={project.thumbnail}
+                            alt={`${project.title} preview thumbnail`}
+                            loading="lazy"
+                          />
+                        </div>
+                      )}
+                      <p className="category">{project.category}</p>
+                      <h3>{project.title}</h3>
+                      <p>{project.description}</p>
+                      <div className="tags">
+                        {project.tech.map((t) => (
+                          <span key={t}>{t}</span>
+                        ))}
+                      </div>
+
+                      <div className="project-links">
+                        {project.liveLink && (
+                          <a
+                            href={project.liveLink}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="project-link-primary"
+                          >
+                            Explore Live ↗
+                          </a>
+                        )}
+                        {project.githubLink && (
+                          <a
+                            href={project.githubLink}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="project-link-github"
+                          >
+                            <span>GitHub</span>
+                            <span>↗</span>
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
           </div>
         </section>
 
