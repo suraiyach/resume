@@ -3,7 +3,6 @@ import { Instagram, Music, ShieldCheck, LayoutGrid, AlignLeft, ArrowUpRight } fr
 import { DuoCats } from "./components/DuoCats";
 import { BlushBow } from "./components/BlushBow";
 import { SpotifyWidget } from "./components/SpotifyWidget";
-import { Studio3DShowcase } from "./components/Studio3DShowcase";
 import { ElaraCompanion } from "./components/ElaraCompanion";
 import "./App.css";
 
@@ -244,7 +243,6 @@ export const SuraiyaPastelPortfolio: React.FC = () => {
           <BlushBow size={32} rotate={10} style={{ marginLeft: '6px' }} />
         </a>
         <div className="nav-links">
-          <a href="#studio-3d">3D Studio</a>
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
@@ -389,9 +387,6 @@ export const SuraiyaPastelPortfolio: React.FC = () => {
             FULL STACK ENGINEERING ✳ REACT &amp; NEXT.JS ✳ CISCO ETHICAL HACKING ✳ PACKET TRACER ✳ PYTHON &amp; FASTAPI ✳ SUPABASE &amp; POSTGRESQL ✳{" "}
           </span>
         </div>
-
-        {/* Interactive 3D Rim-Lit Glossy Orbs & Tilted Showcase (DarkFeather 3D inspired) */}
-        <Studio3DShowcase onInspectCisco={() => setSelectedCert(certificates[0])} />
 
         <section className="section about" id="about">
           <div className="section-label">01 / ABOUT ME</div>
