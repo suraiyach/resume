@@ -272,6 +272,39 @@ export const SuraiyaPastelPortfolio: React.FC = () => {
       </nav>
 
       <main>
+        {/* Top Cover Banner (Inspired by reference top banner + Hire Me callout) */}
+        <div className="top-banner-band">
+          <div className="top-banner-inner">
+            <div className="hire-me-callout" aria-hidden="true">
+              <span>HIRE ME</span>
+              <svg width="48" height="36" viewBox="0 0 48 36" fill="none">
+                <path
+                  d="M6 4C8 18 20 26 42 28M42 28L34 22M42 28L35 33"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </div>
+
+            <a
+              href="https://www.instagram.com/reel/DdmvDzDyTOy/"
+              target="_blank"
+              rel="noreferrer"
+              className="top-banner-frame"
+              title="Open Reel on Instagram ↗"
+            >
+              <img
+                src="/top-banner.jpg"
+                alt="Featured aesthetic cover banner"
+                className="top-banner-media"
+              />
+              <span className="top-banner-badge">Watch Reel ↗</span>
+            </a>
+          </div>
+        </div>
+
         <section className="hero" id="home">
           <div className="hero-copy">
             <div className="availability">
