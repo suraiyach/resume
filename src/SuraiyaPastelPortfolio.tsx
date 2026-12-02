@@ -56,6 +56,7 @@ const projects = [
     number: "01",
     title: "Interview Coach – AI PM SaaS",
     category: "Full Stack AI · SaaS Platform",
+    thumbnail: "/interview-coach-thumbnail.png",
     description:
       "A full-stack AI-driven product management interview preparation platform. Evaluates candidate responses across five core dimensions with targeted interview tracks, streaming real-time voice/text feedback, and downloadable evaluation scorecards.",
     tech: ["React", "TypeScript", "Next.js", "GenAI", "TailwindCSS", "Node.js"],
@@ -76,6 +77,7 @@ const projects = [
     number: "03",
     title: "TraceX & TraceX Sentinel",
     category: "Cybersecurity · AI Forensics & Cloud SOC",
+    thumbnail: "/tracex-cybersecurity-thumbnail.png",
     description:
       "A zero-trust telemetry and cloud forensics platform cutting enterprise alert fatigue by 48%. Ingests browser activity sessions, executes Isolation Forest anomaly scoring in Python, and enforces SHA-256 chain-of-custody verification with Supabase.",
     tech: ["Python", "Supabase", "PostgreSQL", "Scikit-Learn", "Chrome API", "REST APIs"],
@@ -86,6 +88,7 @@ const projects = [
     number: "04",
     title: "J.A.R.V.I.S. – 3D Holographic Voice Assistant",
     category: "Conversational AI · Three.js & Systems",
+    thumbnail: "/jarvis-voice-assistant-thumbnail.png",
     description:
       "An Iron Man-inspired browser voice assistant featuring a dynamic audio-reactive 3D holographic WebGL HUD, local Claude Code bridge, WebSocket streaming, and real-time autonomous local tool calling.",
     tech: ["React 19", "Three.js", "WebSockets", "Claude API", "Picovoice", "Vite"],
@@ -96,6 +99,7 @@ const projects = [
     number: "05",
     title: "Peakacu – High-Velocity E-Commerce Engine",
     category: "Full Stack Web · Conversion UX Architecture",
+    thumbnail: "/omnicatalog-smart-checkout-thumbnail.png",
     description:
       "A high-speed instant delivery discovery platform featuring sub-millisecond Levenshtein fuzzy product search, persistent DOM state basket dialog, and an optimized checkout sequence reducing drop-off by 35%.",
     tech: ["JavaScript", "HTML5", "CSS3", "DOM State Machine", "UX Architecture"],
@@ -439,6 +443,15 @@ export const SuraiyaPastelPortfolio: React.FC = () => {
                 <article className="project-card" key={project.number}>
                   <span className="project-number">{project.number}</span>
                   <div className="project-info">
+                    {project.thumbnail && (
+                      <div className="project-thumb">
+                        <img
+                          src={project.thumbnail}
+                          alt={`${project.title} preview thumbnail`}
+                          loading="lazy"
+                        />
+                      </div>
+                    )}
                     <p className="category">{project.category}</p>
                     <h3>{project.title}</h3>
                     <p>{project.description}</p>
