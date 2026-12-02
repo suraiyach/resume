@@ -480,7 +480,11 @@ export const SuraiyaPastelPortfolio: React.FC = () => {
                         />
                       ) : (
                         <div className={`project-thumb-mesh ${idx % 2 === 0 ? "mesh-a" : "mesh-b"}`}>
-                          <span>{project.title.split("–")[0].trim()}</span>
+                          <span>
+                            {project.title.includes("Black–Scholes")
+                              ? "Black–Scholes"
+                              : project.title.split("–")[0].trim()}
+                          </span>
                         </div>
                       )}
                     </a>

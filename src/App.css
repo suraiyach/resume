@@ -415,6 +415,16 @@ a {
   background: var(--white);
 }
 
+.section.projects {
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding: 95px 10%;
+}
+
+.section.projects .section-label {
+  padding-top: 0;
+}
+
 .section-label {
   padding-top: 13px;
 }
