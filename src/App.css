@@ -407,26 +407,20 @@ a {
 }
 
 .section {
-  padding: 105px 12%;
+  padding: 95px 10%;
   display: grid;
-  grid-template-columns: .7fr 1.3fr;
-  gap: 70px;
+  grid-template-columns: 1fr;
+  gap: 14px;
   border-bottom: 1px solid var(--line);
   background: var(--white);
 }
 
-.section.projects {
-  grid-template-columns: 1fr;
-  gap: 14px;
-  padding: 95px 10%;
-}
-
-.section.projects .section-label {
+.section-label {
   padding-top: 0;
 }
 
-.section-label {
-  padding-top: 13px;
+.section.about .section-content > p {
+  max-width: 820px;
 }
 
 .section h2 {
@@ -1097,6 +1091,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   border-top: 1px solid var(--line);
   padding-top: 14px;
   margin-top: 6px;
@@ -1107,6 +1102,10 @@ a {
   font-weight: 600;
   font-family: monospace;
   color: var(--muted);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .cert-inspect-btn {
@@ -1120,6 +1119,8 @@ a {
   border: none;
   cursor: pointer;
   padding: 0;
+  flex-shrink: 0;
+  white-space: nowrap;
   transition: .2s ease;
 }
 
@@ -1275,17 +1276,15 @@ footer p {
     gap: 14px;
   }
 
-  .hero,
-  .section {
+  .hero {
     padding: 75px 7%;
     gap: 40px;
-  }
-
-  .hero {
     grid-template-columns: 1fr .7fr;
   }
 
   .section {
+    padding: 75px 7%;
+    gap: 14px;
     grid-template-columns: 1fr;
   }
 }
