@@ -4,6 +4,7 @@ import { DuoCats } from "./components/DuoCats";
 import { BlushBow } from "./components/BlushBow";
 import { SpotifyWidget } from "./components/SpotifyWidget";
 import { Studio3DShowcase } from "./components/Studio3DShowcase";
+import { ElaraCompanion } from "./components/ElaraCompanion";
 import "./App.css";
 
 const skills = {
@@ -213,6 +214,7 @@ const certificates: Certificate[] = [
 
 export const SuraiyaPastelPortfolio: React.FC = () => {
   const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
+  const [isElaraOpen, setIsElaraOpen] = useState<boolean>(false);
   const [profilePic] = useState<string>("/profile-red.jpg");
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     const saved = localStorage.getItem('suraiya_theme');
@@ -290,6 +292,14 @@ export const SuraiyaPastelPortfolio: React.FC = () => {
               <a className="primary-btn" href="#projects">
                 Explore my work ↗
               </a>
+              <button
+                type="button"
+                className="elara-hero-btn"
+                onClick={() => setIsElaraOpen(true)}
+              >
+                <span className="elara-hero-orb" aria-hidden="true" />
+                <span>Talk to ELARA ✦</span>
+              </button>
               <a className="secondary-btn" href="#contact">
                 Let's connect
               </a>
@@ -604,6 +614,9 @@ export const SuraiyaPastelPortfolio: React.FC = () => {
         <p>Full Stack Developer • Designed with curiosity and a little bit of pink ♡</p>
         <p>© {new Date().getFullYear()} Suraiya C H</p>
       </footer>
+
+      {/* ELARA ✦ Personal AI Companion (Minimal White & Lavender + Voice & Memory) */}
+      <ElaraCompanion isOpen={isElaraOpen} onOpenChange={setIsElaraOpen} />
 
       {/* Interactive Certificate Inspection Modal */}
       {selectedCert && (
