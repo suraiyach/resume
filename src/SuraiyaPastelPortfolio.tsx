@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Instagram, Music, ShieldCheck, LayoutGrid, AlignLeft, ArrowUpRight } from "lucide-react";
+import { Instagram, Music, ShieldCheck, LayoutGrid, AlignLeft, ArrowUpRight, Volume2, VolumeX } from "lucide-react";
 import { DuoCats } from "./components/DuoCats";
 import { BlushBow } from "./components/BlushBow";
 import { SpotifyWidget } from "./components/SpotifyWidget";
@@ -218,6 +218,7 @@ const certificates: Certificate[] = [
 export const SuraiyaPastelPortfolio: React.FC = () => {
   const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
   const [isElaraOpen, setIsElaraOpen] = useState<boolean>(false);
+  const [isBannerMuted, setIsBannerMuted] = useState<boolean>(true);
   const [projectLayout, setProjectLayout] = useState<"grid" | "list">("grid");
   const [profilePic] = useState<string>("/profile-red.jpg");
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
@@ -288,20 +289,26 @@ export const SuraiyaPastelPortfolio: React.FC = () => {
               </svg>
             </div>
 
-            <a
-              href="https://www.instagram.com/reel/DdmvDzDyTOy/"
-              target="_blank"
-              rel="noreferrer"
-              className="top-banner-frame"
-              title="Open Reel on Instagram ↗"
-            >
-              <img
-                src="/top-banner.jpg"
-                alt="Featured aesthetic cover banner"
+            <div className="top-banner-frame">
+              <video
+                src="/top-banner.mp4"
+                poster="/top-banner.jpg"
+                autoPlay
+                loop
+                muted={isBannerMuted}
+                playsInline
                 className="top-banner-media"
               />
-              <span className="top-banner-badge">Watch Reel ↗</span>
-            </a>
+              <button
+                type="button"
+                className="top-banner-sound-btn"
+                onClick={() => setIsBannerMuted((m) => !m)}
+                aria-label={isBannerMuted ? "Unmute banner video" : "Mute banner video"}
+                title={isBannerMuted ? "Unmute sound" : "Mute sound"}
+              >
+                {isBannerMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
+              </button>
+            </div>
           </div>
         </div>
 
