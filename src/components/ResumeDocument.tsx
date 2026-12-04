@@ -158,7 +158,7 @@ export const ResumeDocument: React.FC<ResumeDocumentProps> = ({ onBack }) => {
           </div>
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between text-xs text-neutral-700">
             <div>
-              Bachelor of Engineering in Computer Science &amp; Engineering – <span className="font-bold text-neutral-900">CGPA: 9.24</span> (Top 2% of Class)
+              Bachelor of Engineering in Computer Science &amp; Engineering
             </div>
             <div className="text-neutral-500">
               Bengaluru, India
@@ -350,8 +350,8 @@ export const ResumeDocument: React.FC<ResumeDocumentProps> = ({ onBack }) => {
               Represented Karnataka State as Team Captain at the 21st Sub-Junior National Championships (Tug-of-War Federation of India, Recognized by Ministry of Youth Affairs &amp; Sports, Govt. of India).
             </p>
             <p>
-              • <span className="font-bold text-neutral-900">Academic Excellence Award: </span>
-              Sustained 9.24 CGPA rank in top 2% of BMSIT Computer Science &amp; Engineering cohort.
+              • <span className="font-bold text-neutral-900">Engineering &amp; Community Leadership: </span>
+              Active builder and peer mentor across BMSIT Computer Science &amp; Engineering cohort.
             </p>
           </div>
         </section>

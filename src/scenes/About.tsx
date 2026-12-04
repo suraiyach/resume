@@ -80,7 +80,7 @@ export const About: React.FC = () => {
     // Update Odometers based on scroll progress p
     const statP = Math.min(1, Math.max(0, (p - 0.2) / 0.6));
     setStatValues({
-      cgpa: 9.24 * statP,
+      cgpa: Math.round(3 * statP),
       problems: Math.round(650 * statP),
       rank: Math.round(1 * statP),
     });
@@ -134,17 +134,17 @@ export const About: React.FC = () => {
 
           {/* 3 Glass Stat Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
-            {/* Stat 1: CGPA */}
-            <TiltCard data-cursor="CGPA">
+            {/* Stat 1: Cisco Credentials */}
+            <TiltCard data-cursor="CISCO">
               <div className="flex flex-col">
                 <div className="flex items-baseline">
                   <Odometer
                     value={statValues.cgpa}
-                    decimals={2}
+                    decimals={0}
                     fontSize="clamp(2rem, 3.2vw, 3.8rem)"
                     color="var(--red)"
                   />
-                  <span className="font-mono text-xs text-[var(--mute)] ml-1">/10</span>
+                  <span className="font-mono text-xs text-[var(--mute)] ml-1">+</span>
                 </div>
                 <span className="font-mono text-xs font-bold tracking-wider uppercase text-[var(--ink)] mt-2">
                   {PORTFOLIO_DATA.about.stats[0].label}

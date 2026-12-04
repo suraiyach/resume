@@ -183,8 +183,8 @@ export function generateLocalElaraReply(
   }
 
   // Suraiya / Portfolio / Resume / Education
-  if (/\b(suraiya|resume|cgpa|bmsit|college|education|about her|hire|intern)\b/.test(q)) {
-    return `Suraiya C H is a Computer Science & Engineering scholar at BMSIT&M in Bengaluru with a 9.24 CGPA (top 2% of her cohort). She builds across React, TypeScript, Next.js, Python, FastAPI, Supabase, and Three.js—plus she's Cisco-certified in Ethical Hacking and was a National Championship Tug-of-War Team Captain for Karnataka. Would you like a quick tour of her top projects or her resume highlights?`;
+  if (/\b(suraiya|resume|bmsit|college|education|about her|hire|intern)\b/.test(q)) {
+    return `Suraiya C H is a Computer Science & Engineering scholar at BMSIT&M in Bengaluru. She builds across React, TypeScript, Next.js, Python, FastAPI, Supabase, and Three.js—plus she's Cisco-certified in Ethical Hacking and was a National Championship Tug-of-War Team Captain for Karnataka. Would you like a quick tour of her top projects or her resume highlights?`;
   }
 
   // Projects

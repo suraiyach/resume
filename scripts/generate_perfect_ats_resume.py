@@ -129,7 +129,7 @@ def build_resume(output_path):
             Paragraph('<b>2023 – 2027</b>', right_style)
         ],
         [
-            Paragraph('Bachelor of Engineering in Computer Science &amp; Engineering &nbsp;•&nbsp; <b>CGPA: 9.24 / 10.0</b> (Top 2% of Cohort)', body_style),
+            Paragraph('Bachelor of Engineering in Computer Science &amp; Engineering', body_style),
             Paragraph('Expected June 2027', right_style)
         ]
     ], colWidths=[420, 120])
@@ -230,7 +230,7 @@ def build_resume(output_path):
     story.append(Spacer(1, 3))
     honors = [
         '<b>National Championship Team Captain:</b> Appointed Team Captain representing Karnataka State at the 21st Sub-Junior National Championships (TWFI, Recognized by Ministry of Youth Affairs & Sports, Govt. of India & International Olympic Committee TWIF).',
-        '<b>Academic Excellence Recognition:</b> Sustained 9.24 CGPA rank in the top 2% of BMSIT Computer Science & Engineering cohort.',
+        '<b>Cybersecurity &amp; Engineering Leadership:</b> Cisco-certified Ethical Hacker &amp; active full-stack systems builder at BMSIT&amp;M.',
         '<b>Algorithmic Problem Solving:</b> Solved 650+ algorithmic challenges across data structures, graph theory, and dynamic programming.'
     ]
     for h in honors:

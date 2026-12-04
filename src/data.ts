@@ -95,12 +95,12 @@ export const PORTFOLIO_DATA = {
     ],
     stats: [
       {
-        value: 9.24,
-        decimals: 2,
+        value: 3,
+        decimals: 0,
         prefix: "",
         suffix: "",
-        label: "ACADEMIC CGPA",
-        sub: "BMSIT CSE • Top 2% of Class",
+        label: "CISCO CREDENTIALS",
+        sub: "Ethical Hacker & Packet Tracer",
       },
       {
         value: 650,
@@ -219,7 +219,7 @@ export const PORTFOLIO_DATA = {
       { platform: "LEETCODE", value: 500, suffix: "+", label: "Problems Solved" },
       { platform: "FALSE ALARMS CUT", value: 48, suffix: "%", label: "TraceX Benchmark" },
       { platform: "DISCOVERY TIME", value: 35, suffix: "%", label: "Checkout Speedup" },
-      { platform: "ACADEMIC CGPA", value: 9.24, suffix: "★", label: "BMSIT CSE Rank" },
+      { platform: "CISCO VERIFIED", value: 3, suffix: "★", label: "NetAcad Credentials" },
     ] as AwardCounter[],
     certifications: [
       {

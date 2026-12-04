@@ -683,7 +683,7 @@ export const SuraiyaPastelPortfolio: React.FC = () => {
               <h3>BMS Institute of Technology and Management</h3>
               <p>Bachelor of Engineering</p>
               <strong>Computer Science and Engineering</strong>
-              <p className="muted">Bengaluru, Karnataka, India • 9.24 CGPA (Top 2% of Class)</p>
+              <p className="muted">Bengaluru, Karnataka, India</p>
               <div className="tags">
                 {[
                   "Data Structures & Algorithms",

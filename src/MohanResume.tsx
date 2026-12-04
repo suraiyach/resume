@@ -265,11 +265,11 @@ export const MohanResume: React.FC = () => {
       duration: '2023 – 2027',
       place: 'Bengaluru, India',
       description:
-        'Pursuing Bachelor of Engineering with an outstanding 9.24 CGPA (Top 2% of class). Heavy emphasis on Data Structures, Database Architecture, Systems, and Software Product Engineering.',
+        'Pursuing Bachelor of Engineering in Computer Science & Engineering with strong emphasis on Data Structures, Database Architecture, Systems, and Software Product Engineering.',
       points: [
         'National Championship Team Captain representing Karnataka State at the 21st Sub-Junior National Championships (TWFI, Recognized by Ministry of Youth Affairs & Sports, Govt. of India).',
         'Solved 650+ algorithmic and technical challenges across data structures, graph theory, and dynamic programming.',
-        'Awarded academic excellence recognition for sustained rank in top 2% of computer science cohort.',
+        'Earned Cisco Networking Academy certifications in Ethical Hacking and Packet Tracer networking labs.',
         'Active mentor for junior students in algorithms, Python development, and web application architecture.'
       ],
       technologies: ['Algorithms', 'Data Structures', 'PostgreSQL', 'System Design', 'Python']
@@ -294,7 +294,7 @@ export const MohanResume: React.FC = () => {
       id: 3,
       name: 'Dr. K. Narayana',
       role: 'Faculty Mentor · Dept. of CSE',
-      text: 'Suraiya ranks consistently in the top tier of her cohort (9.24 CGPA) while delivering impressive production-ready systems. Exceptional dedication and drive.'
+      text: 'Suraiya consistently delivers impressive production-ready systems while mastering complex algorithms and security principles. Exceptional dedication and drive.'
     },
     {
       id: 4,
@@ -792,8 +792,8 @@ export const MohanResume: React.FC = () => {
                 <div className="text-[11px] text-neutral-500">Active Streak</div>
               </div>
               <div>
-                <div className="font-mono text-xl font-bold text-orange-600">9.24</div>
-                <div className="text-[11px] text-neutral-500">BMSIT CGPA (Top 2%)</div>
+                <div className="font-mono text-xl font-bold text-orange-600">3</div>
+                <div className="text-[11px] text-neutral-500">Cisco Credentials</div>
               </div>
             </div>
 
