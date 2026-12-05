@@ -46,7 +46,7 @@ const skills = {
     "Product Management",
     "PRDs & User Stories",
     "Agile / Scrum Sprints",
-    "A/B Testing (GrowthBook)"
+    "A/B Testing & Experimentation"
   ]
 };
 
@@ -104,16 +104,6 @@ const projects = [
     tech: ["JavaScript", "HTML5", "CSS3", "DOM State Machine", "UX Architecture"],
     liveLink: "https://github.com/suraiyach",
     githubLink: "https://github.com/suraiyach"
-  },
-  {
-    number: "06",
-    title: "GrowthBook – Experimentation & Feature Flagging",
-    category: "Product Engineering · Statistical Testing",
-    description:
-      "Feature flagging and quantitative experimentation architecture enabling multi-variate A/B test deployments, user segmentation, and real-time statistical significance tracking.",
-    tech: ["TypeScript", "Next.js", "REST APIs", "Statistical Testing", "CI/CD"],
-    liveLink: "https://github.com/suraiyach/growthbook",
-    githubLink: "https://github.com/suraiyach/growthbook"
   }
 ];
 
