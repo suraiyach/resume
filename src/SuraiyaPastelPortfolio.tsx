@@ -7,101 +7,125 @@ import { ElaraCompanion } from "./components/ElaraCompanion";
 import "./App.css";
 
 const skills = {
-  "Frontend Engineering": [
+  "Languages & Frontend": [
+    "JavaScript (ES6+)",
+    "TypeScript",
+    "Python",
+    "C++",
+    "SQL",
     "React",
     "Next.js",
-    "TypeScript",
-    "JavaScript (ES6+)",
     "Tailwind CSS",
-    "Three.js / WebGL",
-    "HTML5 & Semantic DOM",
-    "CSS3 Animations",
-    "Responsive Design"
+    "Redux Toolkit",
+    "Three.js",
+    "WebGL / GLSL",
+    "Vite",
+    "Chart.js",
+    "HTML5 / CSS3"
   ],
-  "Backend & Cloud Systems": [
+  "Backend & APIs": [
     "Node.js",
-    "Express.js",
-    "Python",
+    "Express",
     "FastAPI",
-    "C++",
-    "Supabase & PostgreSQL",
+    "REST API Design",
+    "JWT Authentication",
+    "Microservices",
+    "WebSockets"
+  ],
+  "Data & Cloud": [
+    "PostgreSQL",
+    "Supabase (Auth, Realtime, RLS)",
+    "Redis",
     "Docker",
-    "Git & GitHub",
-    "CI/CD Pipelines"
+    "Git",
+    "GitHub Actions",
+    "AWS S3",
+    "Vercel"
   ],
-  "Cisco Networking & Cybersecurity": [
+  "AI / ML": [
+    "Isolation Forest Anomaly Detection",
+    "NLP Embeddings",
+    "LLM Integration",
+    "Prompt-Driven Evaluation"
+  ],
+  "Security & Networking": [
     "Ethical Hacking (Cisco)",
-    "Cisco Packet Tracer",
-    "TCP/IP Routing & Switching",
     "Vulnerability Assessment",
-    "Penetration Testing",
-    "Network Simulation",
-    "Zero-Trust Telemetry",
-    "Row-Level Security (RLS)"
+    "TCP/IP",
+    "Cisco Packet Tracer",
+    "Zero-Trust Telemetry"
   ],
-  "AI, FinTech & Product": [
-    "Scikit-Learn (ML)",
-    "LLM APIs & Prompting",
-    "Black–Scholes Options Math",
-    "Product Management",
+  "Product & Growth": [
     "PRDs & User Stories",
-    "Agile / Scrum Sprints",
-    "A/B Testing & Experimentation"
+    "RICE / MoSCoW",
+    "User Journey Mapping",
+    "Agile / Scrum",
+    "Google Analytics",
+    "Meta Professional Dashboard"
   ]
 };
 
 const projects = [
   {
     number: "01",
-    title: "Interview Coach – AI PM SaaS",
-    category: "Full Stack AI · SaaS Platform",
+    title: "J.A.R.V.I.S. — Ambient 3D Voice Assistant",
+    category: "Ambient 3D AI · WebGL & Voice Systems",
+    thumbnail: "/jarvis-voice-assistant-thumbnail.png",
+    description:
+      "Voice-activated ambient intelligence system achieving sub-800 ms perceived response latency with a custom WebGL shader HUD, streaming audio pipeline, and a headless local Claude Code bridge eliminating paid API dependencies.",
+    tech: ["React", "Vite", "Three.js", "WebGL / GLSL", "Claude"],
+    liveLink: "https://github.com/suraiyach/jarvis",
+    githubLink: "https://github.com/suraiyach/jarvis"
+  },
+  {
+    number: "02",
+    title: "Interview Coach — AI PM Interview Evaluator",
+    category: "Full Stack GenAI · Product Evaluation SaaS",
     thumbnail: "/interview-coach-thumbnail.png",
     description:
-      "A full-stack AI-driven product management interview preparation platform. Evaluates candidate responses across five core dimensions with targeted interview tracks, streaming real-time voice/text feedback, and downloadable evaluation scorecards.",
-    tech: ["React", "TypeScript", "Next.js", "GenAI", "TailwindCSS", "Node.js"],
+      "Full-stack platform evaluating product-sense answers across 5 dimensions (CIRCLES, analytical rigor, trade-off rationale, metric anchoring) with real-time AI feedback, company-specific tracks (Google APM, Stripe, Uber), metric gap analysis, and downloadable scorecards.",
+    tech: ["React", "TypeScript", "GenAI", "Tailwind", "Vercel"],
     liveLink: "https://pm-interview-five.vercel.app/",
     githubLink: "https://github.com/suraiyach/AI-Interview-Prep-Platform-SaaS"
   },
   {
-    number: "02",
-    title: "Black–Scholes Quantitative Options Engine",
-    category: "FinTech · Quantitative Systems & Python",
-    description:
-      "A high-performance National Stock Exchange (NSE) options pricing engine and quantitative risk dashboard. Computes real-time Greeks (Delta, Gamma, Vega, Theta, Rho) with interactive 3D volatility surface visualizations and FastAPI backend.",
-    tech: ["Python", "FastAPI", "Next.js", "TypeScript", "NumPy", "Quantitative Math"],
-    liveLink: "https://github.com/suraiyach/black-scholes-model",
-    githubLink: "https://github.com/suraiyach/black-scholes-model"
-  },
-  {
     number: "03",
-    title: "TraceX & TraceX Sentinel",
+    title: "TraceX & TraceX Sentinel — Zero-Trust Security & Forensics Telemetry",
     category: "Cybersecurity · AI Forensics & Cloud SOC",
     thumbnail: "/tracex-cybersecurity-thumbnail.png",
     description:
-      "A zero-trust telemetry and cloud forensics platform cutting enterprise alert fatigue by 48%. Ingests browser activity sessions, executes Isolation Forest anomaly scoring in Python, and enforces SHA-256 chain-of-custody verification with Supabase.",
-    tech: ["Python", "Supabase", "PostgreSQL", "Scikit-Learn", "Chrome API", "REST APIs"],
+      "SIEM-style audit platform and Chrome extension streaming real-time telemetry to Supabase with RLS policies, Isolation Forest anomaly detection, and SHA-256 chain-of-custody validation—regrouping events into 15-min sessions to cut false positives by 48% and breach triage latency by 68%.",
+    tech: ["Python", "FastAPI", "Supabase", "PostgreSQL", "Chrome Extension"],
     liveLink: "https://cgckgmyyvztgvpvokiff.supabase.co",
     githubLink: "https://github.com/suraiyach"
   },
   {
     number: "04",
-    title: "J.A.R.V.I.S. – 3D Holographic Voice Assistant",
-    category: "Conversational AI · Three.js & Systems",
-    thumbnail: "/jarvis-voice-assistant-thumbnail.png",
+    title: "Krypton Terminal — Crypto Market Intelligence Workspace",
+    category: "FinTech · High-Frequency Market Intelligence",
     description:
-      "An Iron Man-inspired browser voice assistant featuring a dynamic audio-reactive 3D holographic WebGL HUD, local Claude Code bridge, WebSocket streaming, and real-time autonomous local tool calling.",
-    tech: ["React 19", "Three.js", "WebSockets", "Claude API", "Picovoice", "Vite"],
-    liveLink: "https://github.com/suraiyach/jarvis",
-    githubLink: "https://github.com/suraiyach/jarvis"
+      "High-frequency crypto dashboard featuring sub-second polling, candlestick charts, and algorithmic volatility alerts. Designed a responsive state management architecture cutting unnecessary re-renders by 42% under heavy live-feed load.",
+    tech: ["React", "TypeScript", "FastAPI", "Chart.js", "CoinGecko API"],
+    liveLink: "https://github.com/suraiyach",
+    githubLink: "https://github.com/suraiyach"
   },
   {
     number: "05",
-    title: "Peakacu – High-Velocity E-Commerce Engine",
-    category: "Full Stack Web · Conversion UX Architecture",
-    thumbnail: "/omnicatalog-smart-checkout-thumbnail.png",
+    title: "DocuPulse — Clinical & Patient Workflow Engine",
+    category: "HealthTech · Full-Stack Workflow & RBAC",
     description:
-      "A high-speed instant delivery discovery platform featuring sub-millisecond Levenshtein fuzzy product search, persistent DOM state basket dialog, and an optimized checkout sequence reducing drop-off by 35%.",
-    tech: ["JavaScript", "HTML5", "CSS3", "DOM State Machine", "UX Architecture"],
+      "Clinical operations app streamlining appointment scheduling, digital records, doctor workflows, and role-based access control (RBAC), with an automated triage algorithm reducing simulated clinic wait times by 35%.",
+    tech: ["Next.js", "TypeScript", "PostgreSQL", "AWS S3", "Tailwind"],
+    liveLink: "https://github.com/suraiyach",
+    githubLink: "https://github.com/suraiyach"
+  },
+  {
+    number: "06",
+    title: "AI Legal & Compliance Clause Analyzer",
+    category: "Applied NLP · Automated Contract Auditing",
+    description:
+      "Automated contract audit pipeline extracting critical liability and indemnity clauses from 50+ page legal documents using vector similarity embeddings and risk-scoring classifiers, accelerating reviews 4x.",
+    tech: ["React", "Python", "FastAPI", "NLP Embeddings", "PostgreSQL"],
     liveLink: "https://github.com/suraiyach",
     githubLink: "https://github.com/suraiyach"
   }
@@ -120,88 +144,72 @@ const certificates: Certificate[] = [
   {
     title: "Ethical Hacker",
     issuer: "Cisco Networking Academy",
-    date: "22 Nov 2026",
+    date: "Nov 2026",
     credentialId: "fa3cff5b-5aa0-4d35-8fac-9a1e28ce8448",
     description:
-      "Completed hands-on Cisco Networking Academy ethical hacking curriculum covering reconnaissance, vulnerability scanning, exploitation techniques, wireless/IoT security assessments, and remediation reporting.",
+      "Completed Cisco Networking Academy hands-on Ethical Hacker certification covering reconnaissance, vulnerability scanning, exploitation techniques, penetration testing, and remediation reporting.",
     image: "/certificates/cisco_ethical_hacker.jpg"
   },
   {
     title: "Exploring Networking with Cisco Packet Tracer",
     issuer: "Cisco Networking Academy",
-    date: "15 Nov 2026",
+    date: "Nov 2026",
     credentialId: "327c1c87-2671-4649-9678-25fd80835ec8",
     description:
-      "Built and simulated multi-device enterprise network topologies in Cisco Packet Tracer—configuring IPv4/IPv6 addressing, routing & switching protocols, wireless deployments, and packet flow diagnostics.",
+      "Built and simulated multi-device enterprise network topologies in Cisco Packet Tracer—configuring TCP/IP addressing, routing & switching protocols, wireless deployments, and packet flow diagnostics.",
     image: "/certificates/cisco_exploring_networking.jpg"
   },
   {
     title: "Getting Started with Cisco Packet Tracer",
     issuer: "Cisco Networking Academy",
-    date: "15 Nov 2026",
+    date: "Nov 2026",
     credentialId: "4c88d889-5c16-4377-8019-6d2a45e3893f",
     description:
-      "Mastered foundational Cisco Packet Tracer simulation environments, router/switch interfaces, IoT smart-device interconnections, and end-to-end connectivity verification labs.",
+      "Mastered foundational Cisco Packet Tracer simulation environments, router/switch interfaces, smart-device interconnections, and end-to-end connectivity verification labs.",
     image: "/certificates/cisco_getting_started_packet_tracer.jpg"
   },
   {
-    title: "National Championship Team Captain (Karnataka)",
-    issuer: "Tug-of-War Federation of India (TWFI) · Ministry of Youth Affairs & Sports, Govt. of India",
-    date: "July 2019",
+    title: "National Championship Team Captain (Karnataka State)",
+    issuer: "21st Sub-Junior National Championships (TWFI)",
+    date: "Age 14 · National",
     credentialId: "TWFI/2019-20/0037",
     description:
-      "Appointed Team Captain representing Karnataka State at the 21st Sub-Junior National Championships in Agra, UP. Sanctioned by TWFI (Recognized by Ministry of Youth Affairs & Sports, Govt. of India & Olympic IOC-affiliated TWIF). Led the state contingent across tournament brackets.",
+      "Led Karnataka State as Team Captain at the 21st Sub-Junior National Championships (TWFI), directing team strategy, coordination, and morale at national level—alongside 650+ DSA challenges solved, Toastmasters International speaking training, and organic community growth (@surrayaa_).",
     image: "/certificates/tug-of-war-national.jpg"
   },
   {
-    title: "The Product Management Masterclass",
-    issuer: "Udemy / Product School",
+    title: "Become a Product Manager & PM Masterclass",
+    issuer: "Udemy",
     date: "Sept 2026",
-    credentialId: "UC-3b56a42a-a006-4447-b8f9-4673322ecf2c",
+    credentialId: "UC-daf9585c-0119-41a3-8c3c-9a38ee6b4161 | UC-3b56a42a-a006-4447-b8f9-4673322ecf2c",
     description:
-      "Comprehensive masterclass (30.5 hours) covering agile workflows, sprint cadences, user personas, PRD documentation, product discovery, and growth metrics.",
+      "Dual Product Management credentials: Become a Product Manager (13 hrs, UC-daf9585c-0119-41a3-8c3c-9a38ee6b4161) and The Product Management Masterclass (30.5 hrs, UC-3b56a42a-a006-4447-b8f9-4673322ecf2c) covering PRDs, RICE/MoSCoW prioritization, Agile/Scrum, and growth metrics.",
     image: "/certificates/udemy_pm_certificate.jpg"
   },
   {
-    title: "Executive Diploma in Digital Marketing & Growth",
-    issuer: "UniAthena & Cambridge CIQ (UK)",
+    title: "Digital Marketing Certification",
+    issuer: "UniAthena & Cambridge International Qualifications",
     date: "Sept 2026",
     credentialId: "CIQ-ATHENA-MKT-2026",
     description:
-      "Accredited Cambridge International Qualifications (UK) diploma focusing on digital conversion, organic discovery funnels, consumer behavioral analytics, and performance channels.",
+      "Joint certification from UniAthena & Cambridge International Qualifications (CIQ, UK) focused on digital conversion funnels, organic discovery analytics, and growth experimentation.",
     image: "/certificates/uniathena_marketing_certificate.jpg"
   },
   {
-    title: "Full Stack Software Developer Specialization",
+    title: "Meta Full Stack Software Developer Specialization",
     issuer: "Meta / Coursera",
-    date: "2024",
-    credentialId: "META-FS-88124",
+    date: "2025",
+    credentialId: "META-FS-SPEC",
     description:
-      "In-depth professional certification covering React client-side architectures, Node.js backend services, database normalization, REST APIs, and version control."
+      "Comprehensive full-stack software engineering specialization covering React frontends, Node.js backend services, REST APIs, relational databases, and cloud deployment."
   },
   {
-    title: "Database Architecture with Supabase & PostgreSQL",
-    issuer: "Supabase COE & PostgreSQL",
-    date: "2024",
-    credentialId: "SP-88319",
+    title: "Toastmasters International & 650+ DSA Milestone",
+    issuer: "Toastmasters International & Engineering Practice",
+    date: "Ongoing",
+    credentialId: "LEADERSHIP-DSA-650",
     description:
-      "Advanced mastery in PostgreSQL relational schema design, Row-Level Security (RLS) policies, real-time change data capture, and serverless edge functions."
-  },
-  {
-    title: "Machine Learning & Cybersecurity Forensics",
-    issuer: "DeepLearning.AI",
-    date: "2024",
-    credentialId: "DL-908234",
-    description:
-      "Supervised & unsupervised learning models, Isolation Forests, Random Forest classifiers, and statistical feature engineering for enterprise incident triage."
-  },
-  {
-    title: "Agile & Scrum Team Leadership",
-    issuer: "BMSIT Center of Excellence",
-    date: "2023",
-    credentialId: "AG-77124",
-    description:
-      "Sprint planning facilitation, backlog grooming, cross-functional engineering leadership, and user story mapping for collaborative software delivery."
+      "Active Toastmasters International member training in structured impromptu speaking and constructive feedback delivery, paired with 650+ solved algorithmic challenges across data structures, graph theory, and dynamic programming."
   }
 ];
 
@@ -315,11 +323,11 @@ export const SuraiyaPastelPortfolio: React.FC = () => {
             <h1>
               Suraiya <span>C H.</span>
             </h1>
-            <h2>Full Stack Developer &amp; Product Thinker.</h2>
+            <h2>Full-Stack Software Engineer | Product-Minded | AI &amp; Security Builder.</h2>
             <p className="hero-description">
-              Computer Science undergraduate at BMSIT&amp;M, Bengaluru. I engineer
-              robust full-stack web applications, AI-powered systems, and quantitative
-              financial tools—bridging deep technical implementation with intuitive product design.
+              Computer Science &amp; Engineering student at BMSIT&amp;M, Bengaluru shipping full-stack products
+              end to end—from React/TypeScript UIs and FastAPI/Supabase backends to ML anomaly detection
+              and 3D WebGL voice interfaces, paired with PRDs, RICE prioritization, and Cisco-certified security.
             </p>
             <div className="hero-buttons">
               <a className="primary-btn" href="#projects">
@@ -414,7 +422,7 @@ export const SuraiyaPastelPortfolio: React.FC = () => {
 
         <div className="ticker">
           <span>
-            FULL STACK ENGINEERING ✳ REACT &amp; NEXT.JS ✳ CISCO ETHICAL HACKING ✳ PACKET TRACER ✳ PYTHON &amp; FASTAPI ✳ SUPABASE &amp; POSTGRESQL ✳{" "}
+            FULL-STACK ENGINEERING ✳ REACT &amp; TYPESCRIPT ✳ FASTAPI &amp; SUPABASE ✳ AI &amp; ML ✳ CISCO ETHICAL HACKER ✳ PRDs &amp; RICE ✳{" "}
           </span>
         </div>
 
@@ -422,17 +430,17 @@ export const SuraiyaPastelPortfolio: React.FC = () => {
           <div className="section-label">01 / ABOUT ME</div>
           <div className="section-content">
             <h2>
-              Engineering systems <span>from scratch.</span>
+              Engineering systems <span>end to end.</span>
             </h2>
             <p className="large-text">
-              I build full-stack web applications, AI tools, and quantitative models that solve genuine friction.
+              Seeking a Software Engineering or Product internship at a high-growth startup where I can ship reliable full-stack products with product clarity.
             </p>
             <p>
-              I am a Computer Science &amp; Engineering scholar at BMS Institute of
-              Technology and Management, Bengaluru. My background spans both client-side performance (React, Next.js, TypeScript, Tailwind, Three.js) and solid backend architectures (Node.js, Express, Python, FastAPI, Supabase, PostgreSQL).
+              I am a Computer Science &amp; Engineering undergraduate at BMS Institute of
+              Technology &amp; Management (BMSIT&amp;M), Bengaluru (2024 – 2028 Expected). I ship complete products spanning responsive React, Next.js, TypeScript, and Three.js / WebGL interfaces alongside Node.js, FastAPI, Supabase (Auth, Realtime, RLS), and PostgreSQL backends.
             </p>
             <p>
-              Whether it is orchestrating zero-trust security telemetry, creating interactive 3D WebGL interfaces, or training predictive anomaly models, I take end-to-end ownership from initial database schema and API design through to responsive UI polish.
+              Beyond code, I pair engineering execution with product rigor—writing PRDs, applying RICE / MoSCoW prioritization, and analyzing conversion funnels—backed by 650+ algorithmic problems solved, Cisco Ethical Hacker certification, Toastmasters International speaking training, and national-level team captaincy.
             </p>
           </div>
         </section>
@@ -506,9 +514,7 @@ export const SuraiyaPastelPortfolio: React.FC = () => {
                       ) : (
                         <div className={`project-thumb-mesh ${idx % 2 === 0 ? "mesh-a" : "mesh-b"}`}>
                           <span>
-                            {project.title.includes("Black–Scholes")
-                              ? "Black–Scholes"
-                              : project.title.split("–")[0].trim()}
+                            {project.title.split(/[–—]/)[0].trim()}
                           </span>
                         </div>
                       )}
@@ -669,18 +675,19 @@ export const SuraiyaPastelPortfolio: React.FC = () => {
               Academic <span>Foundation.</span>
             </h2>
             <div className="education-card">
-              <p className="category">2024 — 2028 · B.E. DEGREE</p>
-              <h3>BMS Institute of Technology and Management</h3>
+              <p className="category">2024 — 2028 (EXPECTED) · B.E. DEGREE</p>
+              <h3>BMS Institute of Technology &amp; Management (BMSIT&amp;M)</h3>
               <p>Bachelor of Engineering</p>
-              <strong>Computer Science and Engineering</strong>
+              <strong>Computer Science &amp; Engineering</strong>
               <p className="muted">Bengaluru, Karnataka, India</p>
               <div className="tags">
                 {[
                   "Data Structures & Algorithms",
-                  "Database Management Systems (DBMS)",
+                  "DBMS (SQL/PostgreSQL)",
                   "Operating Systems",
                   "Computer Networks",
-                  "Software Engineering & Agile"
+                  "Software Engineering",
+                  "Design & Analysis of Algorithms"
                 ].map((t) => (
                   <span key={t}>{t}</span>
                 ))}

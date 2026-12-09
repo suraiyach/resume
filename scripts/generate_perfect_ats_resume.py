@@ -20,10 +20,10 @@ def build_resume(output_path):
     doc = SimpleDocTemplate(
         output_path,
         pagesize=letter,
-        rightMargin=36,
-        leftMargin=36,
-        topMargin=26,
-        bottomMargin=26
+        rightMargin=32,
+        leftMargin=32,
+        topMargin=20,
+        bottomMargin=18
     )
 
     story = []
@@ -33,19 +33,19 @@ def build_resume(output_path):
         'Name',
         parent=styles['Normal'],
         fontName='Helvetica-Bold',
-        fontSize=18,
-        leading=20,
+        fontSize=16.5,
+        leading=18.5,
         textColor=colors.HexColor('#0f172a'),
-        alignment=1 # Centered
+        alignment=1
     )
 
     title_style = ParagraphStyle(
         'RoleTitle',
         parent=styles['Normal'],
         fontName='Helvetica-Bold',
-        fontSize=9.5,
-        leading=12,
-        textColor=colors.HexColor('#9d174d'), # Rose / Berry accent
+        fontSize=9.0,
+        leading=11,
+        textColor=colors.HexColor('#9d174d'),
         alignment=1
     )
 
@@ -53,8 +53,8 @@ def build_resume(output_path):
         'Contact',
         parent=styles['Normal'],
         fontName='Helvetica',
-        fontSize=8.2,
-        leading=11,
+        fontSize=7.7,
+        leading=10,
         textColor=colors.HexColor('#334155'),
         alignment=1
     )
@@ -63,8 +63,8 @@ def build_resume(output_path):
         'SecHead',
         parent=styles['Normal'],
         fontName='Helvetica-Bold',
-        fontSize=9.5,
-        leading=12,
+        fontSize=8.8,
+        leading=10.5,
         textColor=colors.HexColor('#0f172a'),
         spaceBefore=0,
         spaceAfter=0
@@ -75,182 +75,196 @@ def build_resume(output_path):
         parent=styles['Normal'],
         fontName='Helvetica',
         fontSize=8.0,
-        leading=10.3,
+        leading=10.2,
         textColor=colors.HexColor('#1e293b')
     )
 
     right_style = ParagraphStyle(
         'Right',
         parent=body_style,
-        alignment=2 # Right aligned
+        alignment=2
     )
 
     bullet_style = ParagraphStyle(
         'Bullet',
         parent=body_style,
-        leftIndent=10,
-        firstLineIndent=-10,
-        spaceAfter=1
+        leftIndent=9,
+        firstLineIndent=-9,
+        spaceAfter=0.4
     )
 
     # 1. Header
     story.append(Paragraph('SURAIYA C H', name_style))
-    story.append(Spacer(1, 2))
-    story.append(Paragraph('Full Stack Software Engineer & Quantitative Developer', title_style))
-    story.append(Spacer(1, 2))
+    story.append(Spacer(1, 1.5))
+    story.append(Paragraph('Full-Stack Software Engineer | Product-Minded | AI &amp; Security Builder', title_style))
+    story.append(Spacer(1, 1.5))
     story.append(Paragraph(
-        'Bengaluru, India &nbsp;|&nbsp; +91 8618507870 &nbsp;|&nbsp; suraiyach7@gmail.com &nbsp;|&nbsp; github.com/suraiyach &nbsp;|&nbsp; linkedin.com/in/suraiyach',
+        'Bengaluru, India &nbsp;|&nbsp; +91 86185 07870 &nbsp;|&nbsp; suraiyach7@gmail.com &nbsp;|&nbsp; github.com/suraiyach &nbsp;|&nbsp; linkedin.com/in/suraiyach &nbsp;|&nbsp; resume-taupe-pi.vercel.app',
         contact_style
     ))
-    story.append(Spacer(1, 5))
-    story.append(HRFlowable(width='100%', thickness=1, color=colors.HexColor('#94a3b8'), spaceAfter=5))
+    story.append(Spacer(1, 3))
+    story.append(HRFlowable(width='100%', thickness=0.9, color=colors.HexColor('#94a3b8'), spaceAfter=3))
 
-    # Helper for Section Titles
+    # Helper for Section Titles (width = 612 - 64 = 548)
     def make_section(title):
         t = Table(
             [[Paragraph(title.upper(), section_head)]],
-            colWidths=[540]
+            colWidths=[548]
         )
         t.setStyle(TableStyle([
             ('BOTTOMPADDING', (0,0), (-1,-1), 1),
-            ('TOPPADDING', (0,0), (-1,-1), 2),
+            ('TOPPADDING', (0,0), (-1,-1), 1),
             ('LEFTPADDING', (0,0), (-1,-1), 0),
             ('RIGHTPADDING', (0,0), (-1,-1), 0),
-            ('LINEBELOW', (0,0), (-1,-1), 0.8, colors.HexColor('#cbd5e1'))
+            ('LINEBELOW', (0,0), (-1,-1), 0.7, colors.HexColor('#cbd5e1'))
         ]))
         return t
 
-    # 2. Education
+    # 2. Summary
+    story.append(make_section('Summary'))
+    story.append(Spacer(1, 2))
+    story.append(Paragraph(
+        'Computer Science &amp; Engineering undergraduate seeking a Software Engineering or Product internship at a high-growth startup. Ships full-stack products end to end across React/TypeScript frontends, FastAPI/Supabase backends, ML anomaly detection, and 3D/voice interfaces, paired with PRDs, RICE prioritization, funnel analytics, Cisco Ethical Hacker credentials, and 650+ solved algorithmic problems.',
+        body_style
+    ))
+    story.append(Spacer(1, 3.5))
+
+    # 3. Education
     story.append(make_section('Education'))
-    story.append(Spacer(1, 3))
+    story.append(Spacer(1, 2))
     edu_table = Table([
         [
             Paragraph('<b>BMS Institute of Technology &amp; Management (BMSIT&amp;M)</b> — Bengaluru, India', body_style),
-            Paragraph('<b>2023 – 2027</b>', right_style)
+            Paragraph('<b>2024 – 2028 (Expected)</b>', right_style)
         ],
         [
-            Paragraph('Bachelor of Engineering in Computer Science &amp; Engineering', body_style),
-            Paragraph('Expected June 2027', right_style)
+            Paragraph('B.E. in Computer Science &amp; Engineering &nbsp;|&nbsp; <i>Coursework:</i> Data Structures &amp; Algorithms, DBMS (SQL/PostgreSQL), Operating Systems, Computer Networks, Software Engineering, Design &amp; Analysis of Algorithms', body_style),
+            Paragraph('', right_style)
         ]
-    ], colWidths=[420, 120])
+    ], colWidths=[438, 110])
     edu_table.setStyle(TableStyle([
-        ('VALIGN', (0,0), (-1,-1), 'MIDDLE'),
+        ('VALIGN', (0,0), (-1,-1), 'TOP'),
+        ('LEFTPADDING', (0,0), (-1,-1), 0),
+        ('RIGHTPADDING', (0,0), (-1,-1), 0),
+        ('TOPPADDING', (0,0), (-1,-1), 0.4),
+        ('BOTTOMPADDING', (0,0), (-1,-1), 0.4),
+    ]))
+    story.append(edu_table)
+    story.append(Spacer(1, 3.5))
+
+    # 4. Technical Skills
+    story.append(make_section('Technical Skills'))
+    story.append(Spacer(1, 2))
+    skills_data = [
+        [Paragraph('<b>Languages:</b>', body_style), Paragraph('JavaScript (ES6+), TypeScript, Python, C++, SQL, HTML5, CSS3', body_style)],
+        [Paragraph('<b>Frontend:</b>', body_style), Paragraph('React, Next.js, Tailwind CSS, Redux Toolkit, Three.js, WebGL / GLSL, Vite, Chart.js', body_style)],
+        [Paragraph('<b>Backend &amp; APIs:</b>', body_style), Paragraph('Node.js, Express, FastAPI, REST API Design, JWT Authentication, Microservices', body_style)],
+        [Paragraph('<b>Data &amp; Cloud:</b>', body_style), Paragraph('PostgreSQL, Supabase (Auth, Realtime, RLS), Redis, Docker, Git, GitHub Actions, AWS S3, Vercel', body_style)],
+        [Paragraph('<b>AI / ML:</b>', body_style), Paragraph('Isolation Forest Anomaly Detection, NLP Embeddings, LLM Integration, Prompt-Driven Evaluation', body_style)],
+        [Paragraph('<b>Security &amp; Network:</b>', body_style), Paragraph('Ethical Hacking, Vulnerability Assessment, TCP/IP, Cisco Packet Tracer, Zero-Trust Telemetry', body_style)],
+        [Paragraph('<b>Product &amp; Growth:</b>', body_style), Paragraph('PRDs &amp; User Stories, RICE / MoSCoW, User Journey Mapping, Agile/Scrum, Google Analytics, Meta Professional Dashboard', body_style)],
+    ]
+    skills_table = Table(skills_data, colWidths=[100, 448])
+    skills_table.setStyle(TableStyle([
+        ('VALIGN', (0,0), (-1,-1), 'TOP'),
         ('LEFTPADDING', (0,0), (-1,-1), 0),
         ('RIGHTPADDING', (0,0), (-1,-1), 0),
         ('TOPPADDING', (0,0), (-1,-1), 0.5),
         ('BOTTOMPADDING', (0,0), (-1,-1), 0.5),
     ]))
-    story.append(edu_table)
-    story.append(Spacer(1, 5))
-
-    # 3. Technical Proficiencies
-    story.append(make_section('Technical Proficiencies'))
-    story.append(Spacer(1, 3))
-    skills_data = [
-        [Paragraph('<b>Languages:</b>', body_style), Paragraph('JavaScript (ES6+), TypeScript, Python, C++, SQL, HTML5, CSS3', body_style)],
-        [Paragraph('<b>Frontend:</b>', body_style), Paragraph('React, Next.js, Tailwind CSS, Redux Toolkit, Three.js, WebGL, Vite, Responsive UI', body_style)],
-        [Paragraph('<b>Backend & APIs:</b>', body_style), Paragraph('Node.js, Express, FastAPI, RESTful API Design, JWT Authentication, Microservices', body_style)],
-        [Paragraph('<b>Databases & Cloud:</b>', body_style), Paragraph('PostgreSQL, Supabase, Redis, Docker, Git, GitHub Actions, AWS S3 / Cloud Deployment', body_style)],
-        [Paragraph('<b>Networking & Security:</b>', body_style), Paragraph('Cisco Packet Tracer, Ethical Hacking, Vulnerability Assessment, TCP/IP Routing & Switching, Zero-Trust Telemetry', body_style)],
-    ]
-    skills_table = Table(skills_data, colWidths=[105, 435])
-    skills_table.setStyle(TableStyle([
-        ('VALIGN', (0,0), (-1,-1), 'TOP'),
-        ('LEFTPADDING', (0,0), (-1,-1), 0),
-        ('RIGHTPADDING', (0,0), (-1,-1), 0),
-        ('TOPPADDING', (0,0), (-1,-1), 0.8),
-        ('BOTTOMPADDING', (0,0), (-1,-1), 0.8),
-    ]))
     story.append(skills_table)
-    story.append(Spacer(1, 5))
+    story.append(Spacer(1, 3.5))
 
-    # 4. Featured Full Stack Projects
-    story.append(make_section('Featured Full Stack Projects'))
-    story.append(Spacer(1, 3))
+    # 5. Projects
+    story.append(make_section('Projects'))
+    story.append(Spacer(1, 2))
 
     projects = [
         (
+            'J.A.R.V.I.S. — Ambient 3D Voice Assistant',
+            'React, Vite, Three.js, WebGL/GLSL, Claude',
+            [
+                'Engineered a voice-activated ambient intelligence system achieving sub-800 ms perceived response latency with a custom WebGL shader HUD, streaming audio pipeline, and headless local Claude Code bridge eliminating paid API dependencies.'
+            ]
+        ),
+        (
+            'Interview Coach — AI PM Interview Evaluator',
+            'React, TypeScript, GenAI, Tailwind, Vercel (pm-interview-five.vercel.app)',
+            [
+                'Built full-stack PM evaluation platform scoring product-sense responses across a 5-dimension rubric (CIRCLES, analytical rigor, trade-offs, metric anchoring) with real-time AI feedback, Google APM/Stripe/Uber tracks, gap analysis, and PDF scorecards.'
+            ]
+        ),
+        (
+            'TraceX &amp; TraceX Sentinel — Zero-Trust Security &amp; Forensics Telemetry',
+            'Python, FastAPI, Supabase, PostgreSQL, Chrome Extension',
+            [
+                'Built SIEM audit platform &amp; Chrome extension streaming telemetry to Supabase with RLS policies, Isolation Forest anomaly detection, and SHA-256 chain-of-custody; grouped 15-min sessions cutting false positives by 48% and breach triage latency by 68%.'
+            ]
+        ),
+        (
             'Krypton Terminal — Crypto Market Intelligence Workspace',
             'React, TypeScript, FastAPI, Chart.js, CoinGecko API',
-            '2024',
             [
-                'Engineered high-frequency crypto intelligence dashboard with sub-second polling, candlestick charting, and algorithmic volatility alerts.',
-                'Designed responsive state management architecture reducing unnecessary re-renders by 42% during intense live market feeds.'
+                'Created high-frequency market dashboard with sub-second polling, candlestick charting, and algorithmic volatility alerts; optimized client state management architecture cutting unnecessary re-renders by 42% under heavy live-feed load.'
             ]
         ),
         (
-            'Zero-Trust Security & Forensics Telemetry Mesh',
-            'Python, FastAPI, Supabase, PostgreSQL, Isolation Forests',
-            '2024',
+            'DocuPulse — Clinical &amp; Patient Workflow Engine',
+            'Next.js, TypeScript, PostgreSQL, AWS S3, Tailwind',
             [
-                'Built distributed enterprise SIEM audit platform ingesting real-time server telemetry with ML anomaly detection (Isolation Forests).',
-                'Architected Supabase PostgreSQL schema with Row-Level Security (RLS) policies, cutting breach triage latency by 68%.'
+                'Developed clinical operations system managing patient scheduling, digital records, doctor workflows, and role-based access control (RBAC), with an automated triage algorithm reducing simulated clinic wait times by 35%.'
             ]
         ),
         (
-            'DocuPulse — Intelligent Clinical & Patient Workflow Engine',
-            'Next.js, TypeScript, PostgreSQL, AWS S3, Tailwind CSS',
-            '2024',
-            [
-                'Developed full-stack clinical operations platform streamlining patient appointment scheduling, digital records, and doctor workflows.',
-                'Implemented role-based access control (RBAC) and automated triaging algorithms reducing clinic wait times by 35%.'
-            ]
-        ),
-        (
-            'AI Legal & Compliance Clause Analyzer',
+            'AI Legal &amp; Compliance Clause Analyzer',
             'React, Python, FastAPI, NLP Embeddings, PostgreSQL',
-            '2024',
             [
-                'Created automated contract audit pipeline extracting critical liabilities and indemnity clauses from 50+ page legal documents.',
-                'Leveraged vector similarity embeddings and automated risk-scoring classifiers to accelerate contract reviews by 4x.'
+                'Implemented automated contract audit pipeline extracting liability and indemnity clauses from 50+ page documents via vector similarity embeddings and risk-scoring classifiers, accelerating contract reviews 4x.'
             ]
         )
     ]
 
-    for title, tech, date, bullets in projects:
+    for title, tech, bullets in projects:
         p_head = Table([
-            [Paragraph(f'<b>{title}</b> &nbsp;|&nbsp; <i>{tech}</i>', body_style), Paragraph(f'<b>{date}</b>', right_style)]
-        ], colWidths=[460, 80])
+            [Paragraph(f'<b>{title}</b> &nbsp;|&nbsp; <i>{tech}</i>', body_style)]
+        ], colWidths=[548])
         p_head.setStyle(TableStyle([
             ('VALIGN', (0,0), (-1,-1), 'MIDDLE'),
             ('LEFTPADDING', (0,0), (-1,-1), 0),
             ('RIGHTPADDING', (0,0), (-1,-1), 0),
-            ('TOPPADDING', (0,0), (-1,-1), 0.5),
-            ('BOTTOMPADDING', (0,0), (-1,-1), 0.5),
+            ('TOPPADDING', (0,0), (-1,-1), 0.3),
+            ('BOTTOMPADDING', (0,0), (-1,-1), 0.2),
         ]))
         story.append(p_head)
         for b in bullets:
             story.append(Paragraph(f'• {b}', bullet_style))
-        story.append(Spacer(1, 3))
+        story.append(Spacer(1, 1.5))
 
     story.append(Spacer(1, 2))
 
-    # 5. Honors & Leadership
-    story.append(make_section('Honors & Leadership'))
-    story.append(Spacer(1, 3))
-    honors = [
-        '<b>National Championship Team Captain:</b> Appointed Team Captain representing Karnataka State at the 21st Sub-Junior National Championships (TWFI, Recognized by Ministry of Youth Affairs & Sports, Govt. of India & International Olympic Committee TWIF).',
-        '<b>Cybersecurity &amp; Engineering Leadership:</b> Cisco-certified Ethical Hacker &amp; active full-stack systems builder at BMSIT&amp;M.',
-        '<b>Algorithmic Problem Solving:</b> Solved 650+ algorithmic challenges across data structures, graph theory, and dynamic programming.'
-    ]
-    for h in honors:
-        story.append(Paragraph(f'• {h}', bullet_style))
-
-    story.append(Spacer(1, 4))
-
-    # 6. Certifications & Coursework
-    story.append(make_section('Cisco Credentials & Professional Certifications'))
-    story.append(Spacer(1, 3))
+    # 6. Certifications
+    story.append(make_section('Certifications'))
+    story.append(Spacer(1, 2))
     certs = [
-        '<b>Ethical Hacker</b> — Cisco Networking Academy (Nov 2026 | ID: fa3cff5b-5aa0-4d35-8fac-9a1e28ce8448: Recon, Exploitation, Penetration Testing)',
-        '<b>Exploring Networking with Cisco Packet Tracer</b> — Cisco Networking Academy (Nov 2026 | ID: 327c1c87-2671-4649-9678-25fd80835ec8)',
-        '<b>Getting Started with Cisco Packet Tracer</b> — Cisco Networking Academy (Nov 2026 | ID: 4c88d889-5c16-4377-8019-6d2a45e3893f)',
-        '<b>Meta Full Stack Software Developer Specialization</b> — Meta / Coursera (React, Node.js, REST APIs, Databases)',
-        '<b>The Product Management Masterclass</b> — Udemy / Product School (30.5 hrs: Agile Sprints, PRDs, Growth Metrics)',
-        '<b>Executive Diploma in Digital Marketing & Growth</b> — Cambridge CIQ & UniAthena (Conversion Analytics, Funnels)'
+        '<b>Ethical Hacker</b> &amp; <b>Cisco Packet Tracer (Getting Started; Exploring Networking)</b> — Cisco Networking Academy (Nov 2026 | IDs: fa3cff5b-5aa0-4d35-8fac-9a1e28ce8448, 4c88d889-5c16-4377-8019-6d2a45e3893f, 327c1c87-2671-4649-9678-25fd80835ec8)',
+        '<b>Meta Full Stack Software Developer Specialization</b> (Meta / Coursera: React, Node.js, REST APIs, Databases) &amp; <b>Digital Marketing</b> (UniAthena &amp; Cambridge International Qualifications)',
+        '<b>Product Management</b> — Udemy: <i>Become a Product Manager</i> (13 hrs, UC-daf9585c-0119-41a3-8c3c-9a38ee6b4161) &amp; <i>Product Management Masterclass</i> (30.5 hrs, UC-3b56a42a-a006-4447-b8f9-4673322ecf2c)'
     ]
     for c in certs:
         story.append(Paragraph(f'• {c}', bullet_style))
+
+    story.append(Spacer(1, 3))
+
+    # 7. Leadership & Achievements
+    story.append(make_section('Leadership &amp; Achievements'))
+    story.append(Spacer(1, 2))
+    honors = [
+        '<b>Team Captain, Karnataka State (21st Sub-Junior National Championships, TWFI):</b> Directed team strategy and morale at national competition at age 14.',
+        '<b>Algorithmic Problem Solving:</b> Solved 650+ challenges across data structures, graph theory, and dynamic programming.',
+        '<b>Toastmasters International &amp; Community Builder (@surrayaa_):</b> Active Toastmasters member training in impromptu speaking &amp; feedback; grew organic audience via Meta Professional Dashboard analytics.'
+    ]
+    for h in honors:
+        story.append(Paragraph(f'• {h}', bullet_style))
 
     doc.build(story)
 

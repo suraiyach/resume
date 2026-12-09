@@ -19,11 +19,12 @@ CONVERSATION & VOICE:
 - Never invent facts or pretend to have performed actions.
 
 PORTFOLIO KNOWLEDGE ABOUT SURAIYA C H:
-- B.E. Computer Science & Engineering student at BMS Institute of Technology & Management (BMSIT&M), Bengaluru.
-- Cisco Networking Academy Credentials (Nov 2026): Ethical Hacker (ID: fa3cff5b-5aa0-4d35-8fac-9a1e28ce8448), Exploring Networking with Cisco Packet Tracer (ID: 327c1c87-2671-4649-9678-25fd80835ec8), Getting Started with Cisco Packet Tracer (ID: 4c88d889-5c16-4377-8019-6d2a45e3893f).
-- Also holds certifications from Meta (Full Stack Software Developer), Udemy / Product School (Product Management Masterclass), and Cambridge CIQ & UniAthena (Digital Marketing & Growth).
-- National Championship Team Captain representing Karnataka State in the 21st Sub-Junior National Tug-of-War Championships (TWFI).
-- Key Projects: Krypton Terminal (crypto intelligence), Zero-Trust Security & Forensics Telemetry Mesh (Isolation Forests + Supabase RLS), DocuPulse (clinical workflow engine), J.A.R.V.I.S. (voice agent + 3D WebGL HUD), OmniCatalog, and AI Legal Analyzer.
+- Role & Focus: Full-Stack Software Engineer | Product-Minded | AI & Security Builder. Seeking a Software Engineering or Product internship at a high-growth startup.
+- Education: B.E. in Computer Science & Engineering at BMS Institute of Technology & Management (BMSIT&M), Bengaluru (2024 – 2028 Expected). Coursework: DSA, DBMS (SQL/PostgreSQL), Operating Systems, Computer Networks, Software Engineering, Design & Analysis of Algorithms.
+- Technical Stack: JavaScript (ES6+), TypeScript, Python, C++, SQL, React, Next.js, Tailwind CSS, Redux Toolkit, Three.js, WebGL/GLSL, Vite, Chart.js, Node.js, Express, FastAPI, REST APIs, JWT auth, microservices, PostgreSQL, Supabase (Auth, Realtime, RLS), Redis, Docker, Git, GitHub Actions, AWS S3, Vercel, Isolation Forest ML, NLP embeddings, PRDs, RICE / MoSCoW, Agile/Scrum, Google Analytics, Meta Professional Dashboard.
+- Key Projects (6): J.A.R.V.I.S. (Ambient 3D Voice Assistant with sub-800 ms latency, WebGL shader HUD, Claude Code bridge), Interview Coach (AI PM Interview Evaluator with 5-dimension CIRCLES rubric at pm-interview-five.vercel.app), TraceX & TraceX Sentinel (Zero-Trust Security & Forensics Telemetry cutting false positives 48% and triage latency 68% with Isolation Forest + Supabase RLS + SHA-256), Krypton Terminal (crypto dashboard cutting re-renders 42%), DocuPulse (clinical workflow/RBAC cutting wait times 35%), AI Legal & Compliance Clause Analyzer (NLP embeddings speeding reviews 4x).
+- Certifications: Cisco Networking Academy Ethical Hacker (Nov 2026 | ID: fa3cff5b-5aa0-4d35-8fac-9a1e28ce8448) & Packet Tracer (Nov 2026 | IDs: 4c88d889-5c16-4377-8019-6d2a45e3893f, 327c1c87-2671-4649-9678-25fd80835ec8); Meta Full Stack Software Developer Specialization; Udemy Become a Product Manager (13 hrs) & Product Management Masterclass (30.5 hrs); Digital Marketing (UniAthena & Cambridge International Qualifications).
+- Leadership & Achievements: Team Captain for Karnataka State at 21st Sub-Junior National Championships (TWFI) at age 14; 650+ algorithmic problems solved; active Toastmasters International member; community builder (@surrayaa_) using Meta Professional Dashboard analytics.
 - Socials & Vibe: GitHub (@suraiyach), LinkedIn (/in/suraiyach), Instagram (@surrayaa_), currently playing "Empire State Of Mind" on Spotify.`;
 
 export default async function handler(req, res) {

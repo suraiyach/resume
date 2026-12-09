@@ -163,8 +163,8 @@ export const PORTFOLIO_DATA = {
     sectionName: "Trajectory",
     headingLine1: "PRODUCT",
     headingLine2: "TRAJECTORY.",
-    startYear: 2023,
-    gradYear: 2027,
+    startYear: 2024,
+    gradYear: 2028,
     items: [
       {
         year: "2025 – PRESENT",
@@ -179,10 +179,10 @@ export const PORTFOLIO_DATA = {
         description: "Conducted user research with incident responders, mapped alert fatigue workflows, and engineered the hybrid ML correlation pipeline.",
       },
       {
-        year: "2023 – 2027",
+        year: "2024 – 2028",
         title: "B.E. IN COMPUTER SCIENCE & ENGINEERING",
         organization: "BMS Institute of Technology & Management",
-        description: "Coursework in Software Lifecycle, Database Architecture (Supabase/PostgreSQL), Design Thinking, and Algorithms.",
+        description: "Coursework in Data Structures & Algorithms, DBMS (SQL/PostgreSQL), Operating Systems, Computer Networks, Software Engineering, Design & Analysis of Algorithms.",
       },
     ] as JourneyItem[],
   },

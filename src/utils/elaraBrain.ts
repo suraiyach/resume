@@ -183,13 +183,13 @@ export function generateLocalElaraReply(
   }
 
   // Suraiya / Portfolio / Resume / Education
-  if (/\b(suraiya|resume|bmsit|college|education|about her|hire|intern)\b/.test(q)) {
-    return `Suraiya C H is a Computer Science & Engineering scholar at BMSIT&M in Bengaluru. She builds across React, TypeScript, Next.js, Python, FastAPI, Supabase, and Three.js—plus she's Cisco-certified in Ethical Hacking and was a National Championship Tug-of-War Team Captain for Karnataka. Would you like a quick tour of her top projects or her resume highlights?`;
+  if (/\b(suraiya|resume|bmsit|college|education|about her|hire|intern|toastmasters|dsa)\b/.test(q)) {
+    return `Suraiya C H is a Computer Science & Engineering student at BMSIT&M, Bengaluru (2024 – 2028 Expected), seeking a Software Engineering or Product internship. She ships full-stack products across React, TypeScript, Next.js, FastAPI, Supabase, and Three.js, backed by 650+ DSA problems solved, Cisco Ethical Hacker credentials, Toastmasters International speaking training, and national team captaincy for Karnataka at age 14. Want a tour of her projects?`;
   }
 
   // Projects
-  if (/\b(project|krypton|tracex|docupulse|jarvis|legal|omnicatalog)\b/.test(q)) {
-    return `She's built some really thoughtful systems! Highlights include Krypton Terminal (high-frequency crypto intelligence UI), Zero-Trust Security Mesh (ML anomaly detection with Isolation Forests + Supabase RLS), DocuPulse (clinical workflow automation), and J.A.R.V.I.S. (a real-time voice agent with a 3D WebGL HUD). Which one sounds most interesting to you?`;
+  if (/\b(project|krypton|tracex|docupulse|jarvis|legal|interview coach|pm)\b/.test(q)) {
+    return `She's shipped 6 end-to-end systems: J.A.R.V.I.S. (3D WebGL voice assistant with sub-800 ms latency), Interview Coach (5-dimension AI PM evaluator at pm-interview-five.vercel.app), TraceX & TraceX Sentinel (zero-trust telemetry cutting false positives by 48% and triage latency by 68%), Krypton Terminal (cutting re-renders 42%), DocuPulse (clinical workflows cutting wait times 35%), and AI Legal & Compliance Clause Analyzer (speeding contract reviews 4x). Which one sounds most interesting?`;
   }
 
   // Jokes

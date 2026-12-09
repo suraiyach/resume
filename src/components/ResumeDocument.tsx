@@ -62,17 +62,19 @@ export const ResumeDocument: React.FC<ResumeDocumentProps> = ({ onBack }) => {
             =================================================================== */}
         <header className="border-b border-neutral-300 pb-5 mb-5 text-center sm:text-left">
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 mb-1">
-            Suraiya Ch
+            SURAIYA C H
           </h1>
           <p className="text-base font-semibold text-neutral-700 mb-2">
-            Product Manager • Full Stack Developer • AI Forensics Researcher
+            Full-Stack Software Engineer • Product-Minded • AI &amp; Security Builder
           </p>
 
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1 text-xs text-neutral-600">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1 text-xs text-neutral-600">
             <span className="inline-flex items-center gap-1">
               <MapPin className="size-3 text-neutral-500" />
               Bengaluru, India
             </span>
+            <span>•</span>
+            <span>+91 86185 07870</span>
             <span>•</span>
             <a
               href="mailto:suraiyach7@gmail.com"
@@ -89,7 +91,7 @@ export const ResumeDocument: React.FC<ResumeDocumentProps> = ({ onBack }) => {
               className="inline-flex items-center gap-1 hover:text-orange-600 transition-colors"
             >
               <Linkedin className="size-3 text-neutral-500" />
-              LinkedIn
+              linkedin.com/in/suraiyach
             </a>
             <span>•</span>
             <a
@@ -99,259 +101,161 @@ export const ResumeDocument: React.FC<ResumeDocumentProps> = ({ onBack }) => {
               className="inline-flex items-center gap-1 hover:text-orange-600 transition-colors"
             >
               <Github className="size-3 text-neutral-500" />
-              GitHub
+              github.com/suraiyach
             </a>
             <span>•</span>
             <a
-              href="https://cgckgmyyvztgvpvokiff.supabase.co"
+              href="https://resume-taupe-pi.vercel.app"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 hover:text-orange-600 transition-colors"
             >
               <Globe className="size-3 text-neutral-500" />
-              Portfolio
+              resume-taupe-pi.vercel.app
             </a>
           </div>
         </header>
 
-        {/* ===================================================================
-            SECTION 1: TECHNICAL SKILLS
-            =================================================================== */}
+        {/* SUMMARY */}
         <section className="mb-5">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-neutral-900 border-b border-neutral-300 pb-1 mb-2.5">
-            Technical Skills
+          <h2 className="text-sm font-bold uppercase tracking-wider text-neutral-900 border-b border-neutral-300 pb-1 mb-2">
+            Summary
           </h2>
-          <div className="text-xs leading-relaxed space-y-1 text-neutral-800">
-            <p>
-              <span className="font-semibold text-neutral-900">Languages: </span>
-              Python, JavaScript (ES6+), TypeScript, SQL (PostgreSQL), HTML5, CSS3, C++
-            </p>
-            <p>
-              <span className="font-semibold text-neutral-900">Developer Tools: </span>
-              VS Code, Cursor, Postman, Git, GitHub, Chrome DevTools, Supabase Studio, Figma, Docker
-            </p>
-            <p>
-              <span className="font-semibold text-neutral-900">Technologies / Frameworks: </span>
-              React.js, Next.js, Node.js, Express.js, Supabase, PostgreSQL, Scikit-Learn, Tailwind CSS, Three.js, REST APIs, Agile / Scrum
-            </p>
-            <p>
-              <span className="font-semibold text-neutral-900">Networking &amp; Cybersecurity (Cisco): </span>
-              Cisco Packet Tracer, Ethical Hacking, Vulnerability Assessment, TCP/IP Routing &amp; Switching, Zero-Trust Telemetry
-            </p>
-          </div>
+          <p className="text-xs leading-relaxed text-neutral-800">
+            Computer Science &amp; Engineering undergraduate seeking a Software Engineering or Product internship at a high-growth startup. Ships full-stack products end to end (React/TypeScript frontends, FastAPI/Supabase backends, ML anomaly detection, 3D/voice interfaces), paired with PRDs, RICE prioritization, funnel analysis, Cisco-certified Ethical Hacker skills, and 650+ solved algorithmic problems.
+          </p>
         </section>
 
-        {/* ===================================================================
-            SECTION 2: EDUCATION
-            =================================================================== */}
+        {/* EDUCATION */}
         <section className="mb-5">
           <h2 className="text-sm font-bold uppercase tracking-wider text-neutral-900 border-b border-neutral-300 pb-1 mb-2.5">
             Education
           </h2>
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between text-xs mb-1">
             <div className="font-bold text-neutral-900 text-sm">
-              BMS Institute of Technology &amp; Management (BMSIT)
+              BMS Institute of Technology &amp; Management (BMSIT&amp;M), Bengaluru
             </div>
             <div className="font-semibold text-neutral-600">
-              2023 – 2027
+              2024 – 2028 (Expected)
             </div>
           </div>
-          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between text-xs text-neutral-700">
+          <div className="text-xs text-neutral-700 space-y-0.5">
+            <div className="font-medium text-neutral-800">B.E. in Computer Science &amp; Engineering</div>
             <div>
-              Bachelor of Engineering in Computer Science &amp; Engineering
-            </div>
-            <div className="text-neutral-500">
-              Bengaluru, India
+              <span className="font-semibold text-neutral-900">Coursework: </span>
+              Data Structures &amp; Algorithms, DBMS (SQL/PostgreSQL), Operating Systems, Computer Networks, Software Engineering, Design &amp; Analysis of Algorithms
             </div>
           </div>
         </section>
 
-        {/* ===================================================================
-            SECTION 3: EXPERIENCE
-            =================================================================== */}
+        {/* TECHNICAL SKILLS */}
         <section className="mb-5">
           <h2 className="text-sm font-bold uppercase tracking-wider text-neutral-900 border-b border-neutral-300 pb-1 mb-2.5">
-            Experience
+            Technical Skills
           </h2>
-
-          {/* Role 1 */}
-          <div className="mb-4">
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between text-xs mb-0.5">
-              <div className="font-bold text-neutral-900 text-sm">
-                BMSIT Open Source &amp; Developer Society
-              </div>
-              <div className="font-semibold text-neutral-600">
-                08 2024 – Present
-              </div>
-            </div>
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between text-xs text-neutral-700 font-medium mb-1.5">
-              <div className="italic">Product &amp; Technical Sprint Lead</div>
-              <div className="text-neutral-500">Bengaluru, India</div>
-            </div>
-            <ul className="list-disc list-outside ml-4 text-xs space-y-1 text-neutral-700 leading-normal">
-              <li>
-                Directing product roadmaps and agile sprint cadences for <span className="font-semibold text-neutral-900">50+ student engineers</span> across collaborative campus developer initiatives and open-source releases.
-              </li>
-              <li>
-                Facilitating bi-weekly design sprints, authoring PRDs, conducting backlog refinement, and feature slicing—accelerating contributor delivery cycle by <span className="font-semibold text-neutral-900">40%</span>.
-              </li>
-              <li>
-                Spearheaded the migration of community workflow tooling to Next.js and Supabase, implementing custom role-based access control (RBAC) and real-time synchronization.
-              </li>
-              <li>
-                Mentored peer developers on logic building, debugging, zero-trust telemetry patterns, and user-centric software execution.
-              </li>
-            </ul>
-          </div>
-
-          {/* Role 2 */}
-          <div className="mb-2">
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between text-xs mb-0.5">
-              <div className="font-bold text-neutral-900 text-sm">
-                TraceX Digital Forensics Initiative
-              </div>
-              <div className="font-semibold text-neutral-600">
-                01 2024 – 12 2024
-              </div>
-            </div>
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between text-xs text-neutral-700 font-medium mb-1.5">
-              <div className="italic">Cyber Forensics &amp; Product Researcher</div>
-              <div className="text-neutral-500">Bengaluru, India</div>
-            </div>
-            <ul className="list-disc list-outside ml-4 text-xs space-y-1 text-neutral-700 leading-normal">
-              <li>
-                Conducted qualitative interviews with incident response analysts to isolate high-frequency enterprise alert fatigue bottlenecks and repetitive triage patterns.
-              </li>
-              <li>
-                Engineered an automated anomaly triage engine using Scikit-Learn and Python, reducing false-positive triage overhead by <span className="font-semibold text-neutral-900">48%</span> across 50,000+ benchmark events.
-              </li>
-              <li>
-                Architected low-latency browser telemetry streaming client capturing DOM, HTTP, and extension hooks directly into Supabase PostgreSQL tables.
-              </li>
-              <li>
-                Synthesized experimental findings into actionable product specifications and presented telemetry whitepapers to faculty and industry mentors.
-              </li>
-            </ul>
+          <div className="text-xs leading-relaxed space-y-1 text-neutral-800">
+            <p><span className="font-semibold text-neutral-900">Languages: </span>JavaScript (ES6+), TypeScript, Python, C++, SQL, HTML5, CSS3</p>
+            <p><span className="font-semibold text-neutral-900">Frontend: </span>React, Next.js, Tailwind CSS, Redux Toolkit, Three.js, WebGL / GLSL, Vite, Chart.js</p>
+            <p><span className="font-semibold text-neutral-900">Backend &amp; APIs: </span>Node.js, Express, FastAPI, REST API design, JWT authentication, microservices</p>
+            <p><span className="font-semibold text-neutral-900">Data &amp; Cloud: </span>PostgreSQL, Supabase (Auth, Realtime, RLS), Redis, Docker, Git, GitHub Actions, AWS S3, Vercel</p>
+            <p><span className="font-semibold text-neutral-900">AI / ML: </span>Isolation Forest anomaly detection, NLP embeddings, LLM integration, prompt-driven evaluation</p>
+            <p><span className="font-semibold text-neutral-900">Security &amp; Networking: </span>Ethical hacking, vulnerability assessment, TCP/IP, Cisco Packet Tracer, zero-trust telemetry</p>
+            <p><span className="font-semibold text-neutral-900">Product &amp; Growth: </span>PRDs &amp; user stories, RICE / MoSCoW, user journey mapping, Agile/Scrum, Google Analytics, Meta Professional Dashboard</p>
           </div>
         </section>
 
-        {/* ===================================================================
-            SECTION 4: PROJECTS
-            =================================================================== */}
-        <section className="mb-4">
+        {/* PROJECTS */}
+        <section className="mb-5">
           <h2 className="text-sm font-bold uppercase tracking-wider text-neutral-900 border-b border-neutral-300 pb-1 mb-2.5">
             Projects
           </h2>
 
-          {/* Project 1 */}
-          <div className="mb-3.5">
+          <div className="mb-3">
             <div className="flex items-baseline justify-between text-xs mb-0.5">
-              <span className="font-bold text-neutral-900 text-[13px]">
-                TraceX &amp; Sentinel – AI Forensics &amp; Supabase SOC Pipeline
-              </span>
-              <span className="text-neutral-500 font-medium">Python, Supabase, Scikit-Learn</span>
+              <span className="font-bold text-neutral-900 text-[13px]">J.A.R.V.I.S. — Ambient 3D Voice Assistant</span>
+              <span className="text-neutral-500 font-medium">React, Vite, Three.js, custom GLSL, Claude</span>
             </div>
             <ul className="list-disc list-outside ml-4 text-xs space-y-0.5 text-neutral-700 leading-normal">
-              <li>
-                Engineered an AI-assisted digital forensics pipeline solving enterprise alert fatigue through real-time zero-trust browser telemetry streaming.
-              </li>
-              <li>
-                Trained Isolation Forest and Random Forest anomaly models reaching <span className="font-semibold text-neutral-900">99.2% benchmark recall</span> on suspicious process hooks.
-              </li>
-              <li>
-                Designed real-time incident triage dashboards connected to Supabase PostgreSQL triggers for immediate alert notifications.
-              </li>
+              <li>Built voice-activated ambient intelligence achieving sub-800 ms perceived response latency with a custom WebGL shader HUD and streaming audio.</li>
+              <li>Integrated a headless local Claude Code bridge removing dependency on paid inference API keys.</li>
             </ul>
           </div>
 
-          {/* Project 2 */}
-          <div className="mb-3.5">
+          <div className="mb-3">
             <div className="flex items-baseline justify-between text-xs mb-0.5">
-              <span className="font-bold text-neutral-900 text-[13px]">
-                J.A.R.V.I.S. – Autonomous Voice Agent &amp; 3D Holographic HUD
-              </span>
-              <span className="text-neutral-500 font-medium">React, Three.js, Claude API, ElevenLabs</span>
+              <span className="font-bold text-neutral-900 text-[13px]">Interview Coach — AI PM Interview Evaluator</span>
+              <span className="text-neutral-500 font-medium">React, TypeScript, GenAI, Tailwind, Vercel</span>
             </div>
             <ul className="list-disc list-outside ml-4 text-xs space-y-0.5 text-neutral-700 leading-normal">
-              <li>
-                Built an ambient zero-subscription browser voice assistant with a real-time audio-reactive 3D WebGL holographic visualizer HUD.
-              </li>
-              <li>
-                Orchestrated sub-300ms audio streaming with speech synthesis and dynamic LLM tool calling (calendar, system lookups, GitHub).
-              </li>
-              <li>
-                Engineered headless agent orchestration with automated fallback routing across multiple inference providers.
-              </li>
+              <li>Evaluates product-sense answers across 5 dimensions (CIRCLES framework, analytical rigor, trade-off rationale, metric anchoring) at pm-interview-five.vercel.app.</li>
+              <li>Ships real-time AI feedback, company-specific tracks (Google APM, Stripe, Uber), metric gap analysis, and downloadable scorecards.</li>
             </ul>
           </div>
 
-          {/* Project 3 */}
-          <div className="mb-3.5">
+          <div className="mb-3">
             <div className="flex items-baseline justify-between text-xs mb-0.5">
-              <span className="font-bold text-neutral-900 text-[13px]">
-                OmniCatalog &amp; Conversion Engine – E-Commerce UX Architecture
-              </span>
-              <span className="text-neutral-500 font-medium">JavaScript, React, CSS3, DOM State</span>
+              <span className="font-bold text-neutral-900 text-[13px]">TraceX &amp; TraceX Sentinel — Zero-Trust Security &amp; Forensics Telemetry</span>
+              <span className="text-neutral-500 font-medium">Python, FastAPI, Supabase, PostgreSQL, Chrome Extension</span>
             </div>
             <ul className="list-disc list-outside ml-4 text-xs space-y-0.5 text-neutral-700 leading-normal">
-              <li>
-                Developed a high-velocity product discovery engine with sub-millisecond Levenshtein fuzzy filtering and persistent DOM state basket dialog.
-              </li>
-              <li>
-                A/B tested checkout flow optimizations, reducing cart abandonment and checkout drop-off by <span className="font-semibold text-neutral-900">35%</span>.
-              </li>
-              <li>
-                Engineered zero-dependency cart state machines operating under 4ms latency with full WCAG 2.1 AA accessibility compliance.
-              </li>
+              <li>Engineered SIEM-style audit platform &amp; Chrome extension streaming telemetry to Supabase with RLS policies, Isolation Forest anomaly detection, and SHA-256 chain-of-custody validation.</li>
+              <li>Regrouped events into 15-minute activity sessions, cutting false positives by 48% and breach triage latency by 68%.</li>
             </ul>
           </div>
 
-          {/* Project 4 */}
-          <div className="mb-2">
+          <div className="mb-3">
             <div className="flex items-baseline justify-between text-xs mb-0.5">
-              <span className="font-bold text-neutral-900 text-[13px]">
-                Craft &amp; Vector UI – Kinetic UI &amp; Scaffolding Tooling
-              </span>
-              <span className="text-neutral-500 font-medium">TypeScript, Node.js, Tailwind CSS, GSAP</span>
+              <span className="font-bold text-neutral-900 text-[13px]">Krypton Terminal — Crypto Market Intelligence Workspace</span>
+              <span className="text-neutral-500 font-medium">React, TypeScript, FastAPI, Chart.js, CoinGecko API</span>
             </div>
             <ul className="list-disc list-outside ml-4 text-xs space-y-0.5 text-neutral-700 leading-normal">
-              <li>
-                Crafted uncommon motion-driven UI components with physics-based spring curves and 60fps hardware acceleration.
-              </li>
-              <li>
-                Built CLI tools automating developer scaffolding for Next.js, Vite, and Express with configurable databases and authentication.
-              </li>
+              <li>Built high-frequency crypto dashboard featuring sub-second polling, candlestick charts, and algorithmic volatility alerts.</li>
+              <li>Optimized client state management architecture cutting unnecessary re-renders by 42% under heavy live-feed load.</li>
+            </ul>
+          </div>
+
+          <div className="mb-3">
+            <div className="flex items-baseline justify-between text-xs mb-0.5">
+              <span className="font-bold text-neutral-900 text-[13px]">DocuPulse — Clinical &amp; Patient Workflow Engine</span>
+              <span className="text-neutral-500 font-medium">Next.js, TypeScript, PostgreSQL, AWS S3, Tailwind</span>
+            </div>
+            <ul className="list-disc list-outside ml-4 text-xs space-y-0.5 text-neutral-700 leading-normal">
+              <li>Streamlined appointment scheduling, digital records, doctor workflows, and RBAC, with an automated triage algorithm reducing simulated clinic wait times by 35%.</li>
+            </ul>
+          </div>
+
+          <div className="mb-1">
+            <div className="flex items-baseline justify-between text-xs mb-0.5">
+              <span className="font-bold text-neutral-900 text-[13px]">AI Legal &amp; Compliance Clause Analyzer</span>
+              <span className="text-neutral-500 font-medium">React, Python, FastAPI, NLP Embeddings, PostgreSQL</span>
+            </div>
+            <ul className="list-disc list-outside ml-4 text-xs space-y-0.5 text-neutral-700 leading-normal">
+              <li>Extracts liability and indemnity clauses from 50+ page documents using vector similarity and risk-scoring classifiers, speeding reviews 4x.</li>
             </ul>
           </div>
         </section>
 
-        {/* ===================================================================
-            SECTION 5: CISCO CREDENTIALS, CERTIFICATIONS & HONORS
-            =================================================================== */}
+        {/* CERTIFICATIONS & LEADERSHIP */}
         <section>
           <h2 className="text-sm font-bold uppercase tracking-wider text-neutral-900 border-b border-neutral-300 pb-1 mb-2">
-            Cisco Credentials, Certifications &amp; Honors
+            Certifications &amp; Leadership
           </h2>
           <div className="text-xs text-neutral-700 leading-relaxed space-y-1">
             <p>
               • <span className="font-bold text-neutral-900">Cisco Networking Academy (Nov 2026): </span>
-              Ethical Hacker (ID: fa3cff5b-5aa0-4d35-8fac-9a1e28ce8448), Exploring Networking with Cisco Packet Tracer (ID: 327c1c87-2671-4649-9678-25fd80835ec8), Getting Started with Cisco Packet Tracer (ID: 4c88d889-5c16-4377-8019-6d2a45e3893f).
+              Ethical Hacker (ID: fa3cff5b-5aa0-4d35-8fac-9a1e28ce8448: recon, exploitation, penetration testing), Getting Started &amp; Exploring Networking with Cisco Packet Tracer (IDs: 4c88d889-5c16-4377-8019-6d2a45e3893f, 327c1c87-2671-4649-9678-25fd80835ec8).
             </p>
             <p>
-              • <span className="font-bold text-neutral-900">Product &amp; Software Certifications: </span>
-              Meta Full Stack Software Developer Specialization, The Product Management Masterclass (Udemy), Executive Diploma in Digital Marketing &amp; Growth (Cambridge CIQ &amp; UniAthena).
+              • <span className="font-bold text-neutral-900">Full Stack, Product &amp; Growth: </span>
+              Meta Full Stack Software Developer Specialization (Meta / Coursera); Product Management on Udemy (Become a Product Manager 13 hrs, UC-daf9585c-0119-41a3-8c3c-9a38ee6b4161; PM Masterclass 30.5 hrs, UC-3b56a42a-a006-4447-b8f9-4673322ecf2c); Digital Marketing (UniAthena &amp; Cambridge International Qualifications).
             </p>
             <p>
-              • <span className="font-bold text-neutral-900">650+ Problems Solved: </span>
-              Data structures, algorithms, graph theory, and dynamic programming across competitive coding platforms.
+              • <span className="font-bold text-neutral-900">Team Captain, Karnataka State (21st Sub-Junior National Championships, TWFI): </span>
+              Led team strategy and morale at national level at age 14.
             </p>
             <p>
-              • <span className="font-bold text-neutral-900">National Championship Team Captain: </span>
-              Represented Karnataka State as Team Captain at the 21st Sub-Junior National Championships (Tug-of-War Federation of India, Recognized by Ministry of Youth Affairs &amp; Sports, Govt. of India).
-            </p>
-            <p>
-              • <span className="font-bold text-neutral-900">Engineering &amp; Community Leadership: </span>
-              Active builder and peer mentor across BMSIT Computer Science &amp; Engineering cohort.
+              • <span className="font-bold text-neutral-900">Algorithmic Problem Solving &amp; Communication: </span>
+              Solved 650+ DSA challenges; active Toastmasters International member training in structured impromptu speaking; community builder (@surrayaa_) growing organic engagement with Meta Professional Dashboard analytics.
             </p>
           </div>
         </section>
