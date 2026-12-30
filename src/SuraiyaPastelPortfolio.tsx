@@ -139,6 +139,16 @@ const projects = [
     tech: ["Python", "FastAPI", "SQLite", "Chart.js", "ReportLab", "Slack API"],
     liveLink: "https://github.com/suraiyach/Cognitive-Fuzzer",
     githubLink: "https://github.com/suraiyach/Cognitive-Fuzzer"
+  },
+  {
+    number: "08",
+    title: "Stand-In — AI Delegate for Google Meet (Fork)",
+    category: "Browser AI · Real-Time Voice & Security (Upstream: Sambhram1)",
+    description:
+      "Forked and locally verified caption-driven Google Meet AI delegate with getUserMedia Web Audio mic switching, single-use ephemeral Gemini Live tokens, chrome-extension:// origin checks, local PDF extraction (unpdf), and incremental meeting memory. Verified 74 Vitest unit tests and strict TypeScript build.",
+    tech: ["TypeScript", "Chrome MV3", "Hono", "Web Audio API", "Gemini Live API", "Vitest"],
+    liveLink: "https://github.com/suraiyach/The_citadel_of_meet",
+    githubLink: "https://github.com/suraiyach/The_citadel_of_meet"
   }
 ];
 

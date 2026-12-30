@@ -188,8 +188,8 @@ export function generateLocalElaraReply(
   }
 
   // Projects
-  if (/\b(project|krypton|tracex|docupulse|jarvis|legal|interview coach|cognitive|fuzz|pm)\b/.test(q)) {
-    return `She's shipped 7 end-to-end systems: J.A.R.V.I.S. (3D WebGL voice assistant with sub-800 ms latency), Interview Coach (5-dimension AI PM evaluator at pm-interview-five.vercel.app), TraceX & TraceX Sentinel (zero-trust telemetry cutting false positives by 48% and triage latency by 68%), Krypton Terminal (cutting re-renders 42%), DocuPulse (clinical workflows cutting wait times 35%), AI Legal & Compliance Clause Analyzer (speeding contract reviews 4x), and Cognitive Fuzzer (adaptive UCB1 fuzzing framework with FastAPI, SQLite, Chart.js, ReportLab reports & Slack alerts). Which one sounds most interesting?`;
+  if (/\b(project|krypton|tracex|docupulse|jarvis|legal|interview coach|cognitive|fuzz|stand[- ]?in|citadel|meet|pm)\b/.test(q)) {
+    return `Her portfolio showcases 7 original end-to-end systems plus 1 verified fork: J.A.R.V.I.S. (3D WebGL voice assistant with sub-800 ms latency), Interview Coach (5-dimension AI PM evaluator at pm-interview-five.vercel.app), TraceX & TraceX Sentinel (zero-trust telemetry cutting false positives by 48% and triage latency by 68%), Krypton Terminal (cutting re-renders 42%), DocuPulse (clinical workflows cutting wait times 35%), AI Legal & Compliance Clause Analyzer (speeding contract reviews 4x), Cognitive Fuzzer (adaptive UCB1 fuzzing framework with FastAPI, SQLite, Chart.js, ReportLab reports & Slack alerts), and Stand-In (a fork of Sambhram1/The_citadel_of_meet — caption-driven Google Meet AI delegate verified locally across 74 Vitest tests). Which one sounds most interesting?`;
   }
 
   // Jokes
