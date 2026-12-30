@@ -22,8 +22,8 @@ def build_resume(output_path):
         pagesize=letter,
         rightMargin=32,
         leftMargin=32,
-        topMargin=20,
-        bottomMargin=18
+        topMargin=14,
+        bottomMargin=12
     )
 
     story = []
@@ -74,8 +74,8 @@ def build_resume(output_path):
         'Body',
         parent=styles['Normal'],
         fontName='Helvetica',
-        fontSize=8.0,
-        leading=10.2,
+        fontSize=7.45,
+        leading=9.1,
         textColor=colors.HexColor('#1e293b')
     )
 
@@ -216,10 +216,24 @@ def build_resume(output_path):
             ]
         ),
         (
+            'Cognitive Fuzzer — Adaptive Security Fuzzing Framework',
+            'Python, FastAPI, SQLite, Chart.js, ReportLab, Slack API',
+            [
+                'Built feedback-driven fuzzing platform combining a 5-strategy mutation engine, UCB1 + epsilon-greedy bandit selector, and SHA-256 deduplicated corpus with FastAPI/SQLAlchemy/SQLite persistence, live Chart.js dashboard, PDF/JSON/CSV/HTML reports, and Slack webhook alerts (github.com/suraiyach/Cognitive-Fuzzer).'
+            ]
+        ),
+        (
             'AI Legal &amp; Compliance Clause Analyzer',
             'React, Python, FastAPI, NLP Embeddings, PostgreSQL',
             [
                 'Implemented automated contract audit pipeline extracting liability and indemnity clauses from 50+ page documents via vector similarity embeddings and risk-scoring classifiers, accelerating contract reviews 4x.'
+            ]
+        ),
+        (
+            'Stand-In — AI Delegate for Google Meet (Fork)',
+            'TypeScript, Chrome MV3, Hono, Web Audio API, Gemini Live API, Vitest',
+            [
+                'Forked &amp; validated caption-driven Google Meet AI delegate (github.com/suraiyach/The_citadel_of_meet; upstream: Sambhram1) featuring getUserMedia Web Audio mic switching, single-use ephemeral Gemini tokens, chrome-extension:// origin checks, local PDF parsing (unpdf), and incremental meeting memory; verified 74 Vitest unit tests &amp; strict TypeScript build.'
             ]
         )
     ]

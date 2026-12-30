@@ -128,6 +128,17 @@ const projects = [
     tech: ["React", "Python", "FastAPI", "NLP Embeddings", "PostgreSQL"],
     liveLink: "https://github.com/suraiyach",
     githubLink: "https://github.com/suraiyach"
+  },
+  {
+    number: "07",
+    title: "Cognitive Fuzzer — Adaptive Security Fuzzing Framework",
+    category: "Cybersecurity · Automated Testing & Bandit Loop",
+    thumbnail: "/cognitive-fuzzer-thumbnail.png",
+    description:
+      "Feedback-driven security fuzzing platform combining a 5-strategy mutation engine, UCB1 + epsilon-greedy bandit selector, and SHA-256 deduplicated corpus with FastAPI/SQLAlchemy/SQLite persistence, live Chart.js dashboard, ReportLab PDF/JSON/CSV/HTML reports, and Slack webhook alerts.",
+    tech: ["Python", "FastAPI", "SQLite", "Chart.js", "ReportLab", "Slack API"],
+    liveLink: "https://github.com/suraiyach/Cognitive-Fuzzer",
+    githubLink: "https://github.com/suraiyach/Cognitive-Fuzzer"
   }
 ];
 

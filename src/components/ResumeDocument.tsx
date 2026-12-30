@@ -224,13 +224,33 @@ export const ResumeDocument: React.FC<ResumeDocumentProps> = ({ onBack }) => {
             </ul>
           </div>
 
-          <div className="mb-1">
+          <div className="mb-3">
+            <div className="flex items-baseline justify-between text-xs mb-0.5">
+              <span className="font-bold text-neutral-900 text-[13px]">Cognitive Fuzzer — Adaptive Security Fuzzing Framework</span>
+              <span className="text-neutral-500 font-medium">Python, FastAPI, SQLite, Chart.js, ReportLab, Slack API</span>
+            </div>
+            <ul className="list-disc list-outside ml-4 text-xs space-y-0.5 text-neutral-700 leading-normal">
+              <li>Built feedback-driven fuzzing platform combining a 5-strategy mutation engine, UCB1 + epsilon-greedy bandit selector, and SHA-256 deduplicated corpus with FastAPI/SQLAlchemy/SQLite persistence, live Chart.js dashboard, PDF/JSON/CSV/HTML reports, and Slack webhook alerts (github.com/suraiyach/Cognitive-Fuzzer).</li>
+            </ul>
+          </div>
+
+          <div className="mb-3">
             <div className="flex items-baseline justify-between text-xs mb-0.5">
               <span className="font-bold text-neutral-900 text-[13px]">AI Legal &amp; Compliance Clause Analyzer</span>
               <span className="text-neutral-500 font-medium">React, Python, FastAPI, NLP Embeddings, PostgreSQL</span>
             </div>
             <ul className="list-disc list-outside ml-4 text-xs space-y-0.5 text-neutral-700 leading-normal">
               <li>Extracts liability and indemnity clauses from 50+ page documents using vector similarity and risk-scoring classifiers, speeding reviews 4x.</li>
+            </ul>
+          </div>
+
+          <div className="mb-1">
+            <div className="flex items-baseline justify-between text-xs mb-0.5">
+              <span className="font-bold text-neutral-900 text-[13px]">Stand-In — AI Delegate for Google Meet (Fork)</span>
+              <span className="text-neutral-500 font-medium">TypeScript, Chrome MV3, Hono, Web Audio API, Gemini Live API, Vitest</span>
+            </div>
+            <ul className="list-disc list-outside ml-4 text-xs space-y-0.5 text-neutral-700 leading-normal">
+              <li>Forked &amp; validated caption-driven Google Meet AI delegate (github.com/suraiyach/The_citadel_of_meet; upstream: Sambhram1) featuring getUserMedia Web Audio mic switching, single-use ephemeral Gemini tokens, chrome-extension:// origin checks, local PDF parsing (unpdf), and incremental meeting memory; verified 74 Vitest unit tests &amp; strict TypeScript build.</li>
             </ul>
           </div>
         </section>
