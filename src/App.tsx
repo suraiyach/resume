@@ -16,6 +16,7 @@ import { Journey, JourneyBack } from './scenes/Journey';
 import { Skills, SkillsBack, SkillsFront } from './scenes/Skills';
 import { Awards } from './scenes/Awards';
 import { Contact, ContactBack } from './scenes/Contact';
+import { PixelDeskCats } from './components/PixelDeskCats';
 
 export const App: React.FC = () => {
   // Primary default view: Suraiya's Pastel Pink & White Portfolio with Cute Cat Mascot
@@ -30,6 +31,8 @@ export const App: React.FC = () => {
 
   return (
     <div className="relative w-full min-h-screen">
+      <PixelDeskCats />
+
       {/* Discreet Switcher in bottom right */}
       <div className="fixed bottom-4 right-4 z-[99] flex items-center bg-[#0A0C0E]/80 text-white p-1 rounded-full shadow-lg border border-white/10 select-none backdrop-blur-md opacity-25 hover:opacity-100 transition-opacity">
         <button
